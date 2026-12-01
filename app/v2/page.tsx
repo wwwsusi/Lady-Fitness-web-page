@@ -56,7 +56,7 @@ export default function V2Page() {
       <a className={styles.skipLink} href="#v2-content">Preskočiť na obsah</a>
       <header className={styles.header}>
         <Link className={styles.brand} href="/v2" aria-label="Lady Fitness V2 — úvod">
-          <Image src={assetPath('/logo.png')} alt="Lady Fitness Humenné" width={148} height={77} priority />
+          <Image src={assetPath('/logo.png')} alt="Lady Fitness Humenné" width={55} height={64} priority />
         </Link>
         <nav aria-label="Hlavná navigácia V2">
           <a href="#sluzby-v2">Služby</a>
@@ -246,7 +246,7 @@ export default function V2Page() {
       <footer className={styles.footer}>
         <VersionSwitch active="v2" />
         <div className={styles.footerRow}>
-          <Image src={assetPath('/logo.png')} alt="Lady Fitness Humenné" width={148} height={77} />
+          <Image src={assetPath('/logo.png')} alt="Lady Fitness Humenné" width={55} height={64} />
           <p>© 2026 Lady Fitness Humenné</p>
           <a href="#v2-content">Späť hore ↑</a>
         </div>

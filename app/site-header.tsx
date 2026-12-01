@@ -26,7 +26,7 @@ export default function SiteHeader({ animated = false, homeHref }: { animated?: 
   const resolvedHomeHref = homeHref ?? (animated ? '/prechadzka' : '/');
   return <header className="site-header">
     <div className="wrap topbar">
-      <Link className="brand" href={resolvedHomeHref} aria-label="Lady Fitness — úvod"><Image src={assetPath('/logo.png')} alt="Lady Fitness Humenné" width={148} height={77} priority /></Link>
+      <Link className="brand" href={resolvedHomeHref} aria-label="Lady Fitness — úvod"><Image src={assetPath('/logo.png')} alt="Lady Fitness Humenné" width={55} height={64} priority /></Link>
       <nav className="nav" aria-label="Hlavná navigácia">
         {links.slice(0, 7).map(([href, text]) => <a href={href} key={href}>{text}</a>)}
       </nav>

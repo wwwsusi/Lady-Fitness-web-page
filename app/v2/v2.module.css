@@ -46,7 +46,7 @@
   background: var(--v2-bg);
 }
 .brand { display: inline-flex; width: fit-content; }
-.brand img { width: 116px; height: auto; }
+.brand img { width: auto; height: 60px; }
 .header nav {
   grid-column: 1 / -1;
   display: flex;
@@ -367,7 +367,7 @@
 @media (min-width: 760px) {
   .page { --v2-header-height: 92px; }
   .header { grid-template-columns: auto 1fr auto; padding-block: 12px; }
-  .brand img { width: 132px; }
+  .brand img { width: auto; height: 56px; }
   .header nav { grid-column: auto; justify-content: center; }
   .heroContent { padding-top: 88px; padding-bottom: 148px; }
   .heroContent > p:not(.heroBadge) { font-size: 1.16rem; }

@@ -616,7 +616,7 @@ export function FitnessPage({ contentOnly = false, version = 'original' }: { con
       <footer className="wrap footer">
         <VersionSwitch active={version} />
           <a className="brand" href={siteBasePath || '/'} aria-label="Lady Fitness — úvod">
-          <img src={assetPath('/logo.png')} alt="Lady Fitness Humenné" width="148" height="77" />
+          <img src={assetPath('/logo.png')} alt="Lady Fitness Humenné" width="55" height="64" />
         </a>
         <p>© {new Date().getFullYear()} Lady Fitness Humenné</p>
         <a href="#kontakt">Kontakt</a>
