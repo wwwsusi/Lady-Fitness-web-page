@@ -4,10 +4,10 @@ This repository is the implementation source of truth for the Lady Fitness websi
 
 ## System boundaries
 
-- ChatGPT: decisions, analysis and orchestration. Chat is not permanent storage for approved decisions.
+- Claude chat: decisions, analysis and orchestration. Chat is not permanent storage for approved decisions.
 - Google Drive: business source of truth, website requirements, brand and original assets.
 - GitHub: code, tests, technical documentation, branches and PRs.
-- Codex Cloud: coding and implementation over GitHub according to recorded Drive requirements.
+- Claude Code: coding and implementation over GitHub according to recorded Drive requirements.
 
 The highest project governance document is **03_PROJECT_INSTRUCTIONS.md** in Drive **00_START_HERE**. **90_MD_CREATION.md** is an archived historical/migration tool without governance authority. Number prefixes do not determine authority.
 
