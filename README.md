@@ -7,7 +7,8 @@ Slovak website implementation for Lady Fitness. Website copy reflects the record
 Read [repository instructions](AGENTS.md) and [website governance](docs/00_WEBSITE_GOVERNANCE.md). Google Drive is business truth; this repository is implementation truth. README descriptions and old website briefs are technical/history references, not a current catalogue or price list.
 
 Routes:
-- `/`: customer website
+- `/`: customer website (static `public/index.html`, live catalogue from Supabase `web_services()`)
+- `/nahlad`: redirect to `/`
 - `/navrhy`: three visual directions for the owner to compare
 
 Reservation requests are drafted locally. The visitor opens their SMS app or copies the draft; no message is sent by the website and no reservation is automatically confirmed. No database or email delivery is configured.

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { FitnessPage } from '../page';
+import { FitnessPage } from '../fitness-page';
 import SiteHeader from '../site-header';
 import { siteUrl } from '../site-config';
 import Journey from './journey';

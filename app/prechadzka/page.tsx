@@ -1,4 +1,4 @@
-import { FitnessPage } from '../page';
+import { FitnessPage } from '../fitness-page';
 import SiteHeader from '../site-header';
 import Walkthrough from './walkthrough';
 import styles from './walkthrough.module.css';
