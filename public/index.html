@@ -220,6 +220,15 @@ main:focus{outline:none}
 .form .btn,#draft .btn{justify-self:start}
 #draft{display:grid;gap:12px;margin-top:16px}
 
+/* Textové efekty: farebný prechod v hlavnom nadpise a podčiarknutie nadpisov sekcií */
+.hero h1 span{background:linear-gradient(100deg,#ff5c93,#ff8fb4 40%,#ffd9e6);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;border-radius:4px;background:var(--pink)}
+@media (prefers-reduced-motion:no-preference){
+  main h2::after{transition:width .7s ease .35s}
+  main h2.reveal:not(.in-view)::after{width:0}
+}
+@media (orientation:landscape) and (max-height:500px){.hero h1 span{display:inline}}
+
 /* Nájdi svoj balíček */
 .find-link{margin-top:22px}
 .find-link a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
