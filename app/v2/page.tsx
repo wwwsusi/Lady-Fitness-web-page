@@ -21,15 +21,6 @@ export const metadata: Metadata = {
   },
 };
 
-const prices = [
-  ['Jednorazový vstup', '6 €', 'Príď si zacvičiť v čase, ktorý ti vyhovuje.'],
-  ['Mesačná permanentka', '47 €', 'Pravidelný pohyb a priestor vytvoriť si vlastný rytmus.'],
-  ['Osobný tréning', '18 €', 'Technika, istota pri strojoch a tréning podľa tvojho cieľa.'],
-  ['Strava & poradenstvo', 'Cena na overenie', 'Praktické poradenstvo o režime a návykoch bez extrémov.'],
-  ['Psychohygiena', 'V rámci fitka zdarma', 'Dobrá nálada sa pri vstupe osobitne neúčtuje.'],
-  ['Detská Zumba vo škole · pilot', 'Cena na overenie', 'Termín a podmienky si overte pri kontakte s Lady Fitness.'],
-];
-
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'HealthClub',
@@ -191,18 +182,9 @@ export default function V2Page() {
           <div className={styles.sectionHead}>
             <p className={styles.eyebrow}>Cenník</p>
             <h2 id="pricing-title">Jasné možnosti bez hľadania.</h2>
-            <p>Vyber si službu a pri prvej návšteve spolu doladíme detaily.</p>
+            <p>Ceny uvádzame na jednom mieste, v aktuálnom cenníku.</p>
           </div>
-          <div className={styles.priceGrid}>
-            {prices.map(([name, price, description], index) => (
-              <article key={name}>
-                <span className={styles.index}>0{index + 1}</span>
-                <h3>{name}</h3>
-                <strong className={styles.price}>{price}</strong>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
+          <p><a href={assetPath('/#cennik')}><strong>Aktuálny cenník ↗</strong></a></p>
         </section>
 
         <section className={`${styles.section} ${styles.firstVisit}`} aria-labelledby="first-visit-title">
