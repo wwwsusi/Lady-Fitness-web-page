@@ -229,6 +229,21 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
 }
 @media (orientation:landscape) and (max-height:500px){.hero h1 span{display:inline}}
 
+/* Kalkulačka permanentky */
+#calc{background:#fff;border-radius:var(--r);padding:22px;margin-bottom:18px}
+#calc fieldset{border:0;min-width:0}
+#calc legend{font:500 1.35rem Oswald,sans-serif;margin-bottom:10px}
+#calc .chips{display:grid;grid-template-columns:repeat(6,minmax(44px,64px));gap:6px}
+#calc .chip{padding:0;color:var(--navy);border-color:var(--navy)}
+#calc .chip[aria-pressed=true]{background:var(--navy);color:#fff}
+#calc .chip[aria-pressed=true]::before{content:none}
+#calc .disc{margin-top:12px}
+#calc-out{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+#calc-out p{margin-bottom:14px}
+#calc-out b{display:block;font:600 1.5rem/1.3 Oswald,sans-serif}
+@media (max-width:420px){#calc{padding:16px}#calc .chips{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}}
+@media (max-width:360px){#calc .chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 /* Nájdi svoj balíček */
 .find-link{margin-top:22px}
 .find-link a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
@@ -380,6 +395,14 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
   <div class="wrap">
     <h2>Cenník</h2>
     <p class="lead" id="price-note" role="status">Načítavam aktuálne ceny…</p>
+    <div id="calc" hidden>
+      <fieldset>
+        <legend>Koľkokrát týždenne chceš cvičiť?</legend>
+        <div class="chips" id="calc-freq"></div>
+      </fieldset>
+      <label class="disc"><input type="checkbox" id="calc-disc"> Som študentka do 18 rokov alebo mám nad 60</label>
+      <div id="calc-out" aria-live="polite"></div>
+    </div>
     <div class="plans" id="plans"></div>
     <details id="full" hidden>
       <summary>Celý cenník</summary>
@@ -602,7 +625,42 @@ function render(list){
   );
   $('full').hidden=!list.length;
   finder(list);
+  calculator(list);
   document.querySelectorAll('[data-svc]').forEach(n=>n.hidden=!list.some(s=>s.code===n.dataset.svc));
+}
+
+// ---- Kalkulačka permanentky ----
+// Porovnáva priemernú cenu za mesiac. Viacvstupové platia 6 mesiacov od prvého použitia,
+// preto sa pri nich ráta iba s toľkými vstupmi, koľko sa za 6 mesiacov stihne minúť.
+function calculator(list){
+  const adult=list.filter(s=>s.category==='Dospelí'&&['vstup','mesiac'].includes(s.unit));
+  if(!adult.length)return;
+  const swap={'LF-SVC-001':'LF-SVC-011','LF-SVC-002':'LF-SVC-012'};
+  let freq=2;
+  const draw=()=>{
+    const disc=$('calc-disc').checked, perMonth=freq*52/12;
+    const options=adult.map(a=>{
+      const s=disc&&list.find(x=>x.code===swap[a.code])||a;
+      const month=a.unit==='mesiac'?s.price_eur/a.units
+        :a.units>1?s.price_eur/Math.min(a.units,freq*26)*perMonth
+        :s.price_eur*perMonth;
+      return {s,month:Math.round(month*100)/100,long:a.unit==='mesiac'&&a.units>1};
+    }).sort((a,b)=>a.month-b.month||a.s.price_eur-b.s.price_eur);
+    const best=options[0], short=options.find(o=>!o.long);
+    const line=(label,o)=>el('p',{},label+' ',el('b',{textContent:o.s.name}),
+      (o.s.unit==='vstup'&&o.s.units==1?eur(o.s.price_eur)+' za vstup, asi '+eur(Math.round(o.month))+' mesačne'
+        :o.s.unit==='mesiac'&&o.s.units==1?eur(o.s.price_eur)+' mesačne'
+        :eur(o.s.price_eur)+' naraz, v priemere '+(o.s.unit==='vstup'?'asi '+eur(Math.round(o.month)):eur(o.month))+' mesačne'));
+    const out=[line('Najvýhodnejšie vychádza',best)];
+    if(best.long&&short)out.push(line('Bez platby na dlhšie obdobie:',short));
+    out.push(el('p',{className:'note',textContent:'Orientačný výpočet pri pravidelnom chodení. Viacvstupové permanentky platia 6 mesiacov od prvého použitia.'}));
+    $('calc-out').replaceChildren(...out);
+    [...$('calc-freq').children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===freq));
+  };
+  $('calc-freq').replaceChildren(...[1,2,3,4,5,6].map(n=>el('button',{type:'button',className:'chip',textContent:n+'×',onclick:()=>{freq=n;draw()}})));
+  $('calc-disc').onchange=draw;
+  $('calc').hidden=false;
+  draw();
 }
 
 // ---- Nájdi svoj balíček ----
