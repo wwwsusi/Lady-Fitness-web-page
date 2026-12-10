@@ -1,23 +1,11 @@
 import Link from "next/link";
+import { assetPath } from "../site-config";
 import styles from "./v5.module.css";
 
-const timePasses = [
-  ["Mesačná","47 €",""],
-  ["2-mesačná","90 €",""],
-  ["3-mesačná","130 €",""],
-  ["Polročná","259 €","−8 %"],
-  ["Ročná","510 €","−10 %"],
-];
-const visitPasses = [
-  ["10 vstupov","57 €","−5 %"],
-  ["15 vstupov","81 €","−10 %"],
-  ["20 vstupov","108 €","−10 %"],
-  ["30 vstupov","162 €","−10 %"],
-];
 const retail = [
-  ["Doplnky výživy",[["Creatin 500 g","16,50 €"],["Pro 8 650 g","57 €"],["Pro 8 325 g","45 €"],["NAD+ 30 g (60 kps)","30 €"],["Elektrolity 500 g","19,90 €"]]],
-  ["Nápoje & drobné produkty",[["Carnitin 1 liter","24 €"],["Nartes voda 750 ml","1,20 €"],["Carnitin drink 750 ml","2,50 €"],["Magnézium","2 €"],["Tyčinky","1 €"],["Proteín 30 g","1,40 €"],["Iontový nápoj 1 l","19 €"]]],
-  ["Doplnky & oblečenie",[["Rukavice","8,50 €"],["Uterák","3,50 €"],["Opasok","25 €"],["Shaker 700 ml","8 €"],["Shaker 600 ml","3,52 €"],["Tričko","15 €"]]],
+  ["Doplnky výživy",["Creatin 500 g","Pro 8 650 g","Pro 8 325 g","NAD+ 30 g (60 kps)","Elektrolity 500 g"]],
+  ["Nápoje & drobné produkty",["Carnitin 1 liter","Nartes voda 750 ml","Carnitin drink 750 ml","Magnézium","Tyčinky","Proteín 30 g","Iontový nápoj 1 l"]],
+  ["Doplnky & oblečenie",["Rukavice","Uterák","Opasok","Shaker 700 ml","Shaker 600 ml","Tričko"]],
 ];
 
 export default function V5Page() {
@@ -37,31 +25,21 @@ export default function V5Page() {
    <p className={styles.kicker}>NAŠA PONUKA</p><div className={styles.heading}><h2>Začni tam, kde si.</h2><p>Nemusíš mať plán ani skúsenosti. Vyber si vlastné tempo alebo odborné vedenie.</p></div>
    <div className={styles.serviceGrid}>
     <article><span>01</span><h3>Fitness pre ženy</h3><p>Priestor na pravidelný pohyb, silu a kondíciu v ženskom prostredí.</p><a href="#cennik">Vstupy a permanentky →</a></article>
-    <article><span>02</span><h3>Osobný tréning</h3><p>Individuálna práca s trénerom podľa tvojich potrieb a cieľov.</p><strong>18 €</strong></article>
+    <article><span>02</span><h3>Osobný tréning</h3><p>Individuálna práca s trénerom podľa tvojich potrieb a cieľov.</p></article>
     <article><span>03</span><h3>Výživa</h3><p>Individuálna výživová konzultácia je aktívna služba. Samostatná cena zatiaľ nie je potvrdená.</p><a href="#kontakt">Dohodni si konzultáciu →</a></article>
-    <article><span>04</span><h3>Tréningový plán & jedálniček</h3><p>Vypracovanie tréningového plánu a jedálnička.</p><strong>250 €</strong></article>
+    <article><span>04</span><h3>Tréningový plán & jedálniček</h3><p>Vypracovanie tréningového plánu a jedálnička.</p></article>
    </div>
   </section>
 
   <section id="cennik" className={styles.pricing}>
-   <div className={styles.section}><p className={styles.kicker}>CENNÍK · PLATNÝ OD 1. 1. 2026</p><div className={styles.heading}><h2>Vyber si rytmus, ktorý ti sedí.</h2><p>Jednoduchý vstup, časová permanentka alebo balík vstupov.</p></div>
-    <div className={styles.priceBlock}><h3>Vstupy & časové permanentky</h3><p className={styles.note}>Pri polročnej a ročnej permanentke ukazujeme úsporu oproti 6× / 12× mesačnej permanentke za 47 €.</p><div className={styles.priceGrid}>
-     <article className={styles.entry}><small>JEDNORAZOVÝ VSTUP</small><strong>6 €</strong><p>dospelí</p></article>
-     {timePasses.map(([n,p,d])=><article key={n}><small>{n.toUpperCase()}</small><strong>{p}</strong>{d&&<em>{d}</em>}</article>)}
-    </div></div>
-    <div className={styles.priceBlock}><h3>Viacvstupové permanentky</h3><p className={styles.note}>Zľava je počítaná oproti jednorazovému vstupu 6 €.</p><div className={styles.priceGrid}>
-     {visitPasses.map(([n,p,d])=><article key={n}><small>{n.toUpperCase()}</small><strong>{p}</strong><em>{d}</em></article>)}
-    </div></div>
-    <div className={styles.twoCol}>
-     <div><h3>Zvýhodnené vstupy</h3><article className={styles.widePrice}><small>ŠTUDENTI DO 18 ROKOV & SENIORI NAD 60 ROKOV</small><div><strong>5 €</strong><span>jednorazovo</span><strong>42 €</strong><span>mesačne</span></div></article></div>
-     <div><h3>Detské kruhové tréningy</h3><article className={styles.widePrice}><small>AKTUÁLNY CENNÍK</small><div><strong>6 €</strong><span>6–10 rokov</span><strong>8 €</strong><span>predškolský vek</span></div></article></div>
-    </div>
+   <div className={styles.section}><p className={styles.kicker}>CENNÍK</p><div className={styles.heading}><h2>Vyber si rytmus, ktorý ti sedí.</h2><p>Ceny uvádzame na jednom mieste, v aktuálnom cenníku.</p></div>
+    <p style={{ marginTop: 24 }}><a className={styles.primary} href={assetPath('/#cennik')}>Aktuálny cenník →</a></p>
    </div>
   </section>
 
   <section id="produkty" className={styles.section}>
-   <p className={styles.kicker}>PRODUKTY VO FITKU</p><div className={styles.heading}><h2>Nájdeš u nás aj.</h2><p>Aktuálny potvrdený retail sortiment Lady Fitness. Uvádzame predajné ceny.</p></div>
-   <div className={styles.retailGrid}>{retail.map(([cat,items])=><article key={cat as string}><h3>{cat as string}</h3><div>{(items as string[][]).map(([n,p])=><p key={n}><span>{n}</span><strong>{p}</strong></p>)}</div></article>)}</div>
+   <p className={styles.kicker}>PRODUKTY VO FITKU</p><div className={styles.heading}><h2>Nájdeš u nás aj.</h2><p>Aktuálnu dostupnosť a ceny zistíš na recepcii.</p></div>
+   <div className={styles.retailGrid}>{retail.map(([cat,items])=><article key={cat as string}><h3>{cat as string}</h3><div>{(items as string[]).map(n=><p key={n}><span>{n}</span></p>)}</div></article>)}</div>
    <p className={styles.note}>Dostupnosť konkrétnej položky sa môže meniť podľa aktuálneho skladu.</p>
   </section>
 
