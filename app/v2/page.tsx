@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { VersionSwitch } from '../site-header';
+import { VersionSwitch } from '../version-switch';
 import V2ContactForm from './contact-form';
 import HeroStory from './hero-story';
 import styles from './v2.module.css';

@@ -422,3 +422,7 @@
   .v2StoryScene { transition: none; }
   .heroProgress { display: none; }
 }
+
+.note a{display:inline-block;padding-block:14px;margin-block:-14px}
+
+:global(main p a){display:inline-block;padding-block:14px;margin-block:-14px}

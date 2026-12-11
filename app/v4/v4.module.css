@@ -65,7 +65,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  font-size: 12px;
+  font-size:13px;
   font-weight: 800;
   letter-spacing: .14em;
 }
@@ -109,7 +109,7 @@
   color: #fff;
   background: rgba(35, 27, 35, .58);
   backdrop-filter: blur(12px);
-  font-size: 12px !important;
+  font-size:13px !important;
   font-weight: 800;
   letter-spacing: .15em;
 }
@@ -198,7 +198,7 @@
 }
 
 .stops button b {
-  font-size: 12px;
+  font-size:13px;
 }
 
 .stops button[aria-current] {
@@ -270,15 +270,15 @@
     left: 20px;
     right: 20px;
   }
-  .topline > span { max-width: 52%; font-size: 10px; }
-  .topline button { padding-inline: 12px; font-size: 11px; }
+  .topline > span { max-width: 52%; font-size:13px; }
+  .topline button { padding-inline: 12px; font-size:13px; }
   .copy {
     top: 45%;
     left: 24px;
     right: 24px;
     width: auto;
   }
-  .kicker { margin-bottom: 16px; font-size: 10px !important; }
+  .kicker { margin-bottom: 16px; font-size:13px !important; }
   .copy h1 { font-size: clamp(44px, 14vw, 64px) !important; }
   .lead { margin-top: 20px; font-size: 16px !important; }
   .cta { margin-top: 22px; min-height: 50px; }
@@ -291,7 +291,7 @@
   }
   .stops { gap: 2px; padding: 5px; }
   .stops button { min-height: 40px; padding: 7px 5px; }
-  .counter { font-size: 11px; }
+  .counter { font-size:13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -302,3 +302,5 @@
     animation: none;
   }
 }
+
+.stops button{min-height:44px;min-width:44px}
