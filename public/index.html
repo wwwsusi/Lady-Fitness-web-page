@@ -637,8 +637,7 @@ function summary(list){
   const disc=get('LF-SVC-011')||get('LF-SVC-012'), packs=list.filter(s=>PACKS.includes(s.code));
   const lines=[one&&'Jednorazový vstup stojí '+eur(one.price_eur)+'.',
     month&&'Mesačná permanentka stojí '+eur(month.price_eur)+'.',
-    disc&&'Študentky do 18 a seniorky nad 60 rokov majú zľavu.',
-    packs.length&&TODAY<'2026-12-15'&&'Balíčky sa predávajú od 15. 12. 2026.'].filter(Boolean);
+    disc&&'Študentky do 18 a seniorky nad 60 rokov majú zľavu.'].filter(Boolean);
   $('brief').hidden=!lines.length;
   $('brief').querySelector('ul').replaceChildren(...lines.map(t=>el('li',{textContent:t})));
   const item=(q,a)=>el('details',{},el('summary',{textContent:q}),el('div',{className:'in',textContent:a}));
