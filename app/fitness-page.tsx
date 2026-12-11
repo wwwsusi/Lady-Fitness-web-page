@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight, Dumbbell, Heart, MoveUpRight } from 'lucide-react';
 import { Faq } from './interactions';
-import SiteHeader, { VersionSwitch, type SiteVariant } from './site-header';
+import SiteHeader from './site-header';
+import { VersionSwitch } from './version-switch';
+import type { SiteVariant } from './versions';
 import Booking from './booking';
 import ScrollStory from './scroll-story';
 import { assetPath, siteBasePath, siteUrl } from './site-config';
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
   description: 'Dámske fitness na Hrnčiarskej 11 v Humennom. Osobné tréningy, detská zumba, strava a poradenstvo.',
   alternates: { canonical: siteUrl('/') },
 };
-export function FitnessPage({ contentOnly = false, version = 'original' }: { contentOnly?: boolean; version?: SiteVariant }) {
+export function FitnessPage({ contentOnly = false, version = 'home' }: { contentOnly?: boolean; version?: SiteVariant }) {
   const ContentTag = contentOnly ? 'div' : 'main';
   return (
     <>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { assetPath } from "../site-config";
+import { VersionSwitch } from "../version-switch";
 import styles from "./v5.module.css";
 
 const retail = [
@@ -65,6 +66,6 @@ export default function V5Page() {
   </section>
 
   <section id="kontakt" className={styles.contact}><div><p className={styles.kicker}>POĎME ZAČAŤ</p><h2>Tvoj prvý krok môže byť jednoduchý.</h2><p>Napíš alebo zavolaj Lady Fitness Humenné a dohodni si ďalší krok.</p></div><a href="/" className={styles.contactButton}>Späť na aktuálny web →</a></section>
-  <footer className={styles.footer}><strong>LADY FITNESS · HUMENNÉ</strong><span>V5 · master-aligned concept</span></footer>
+  <footer className={styles.footer}><VersionSwitch active="v5" /><strong>LADY FITNESS · HUMENNÉ</strong><span>V5 · master-aligned concept</span></footer>
  </main>
 }
