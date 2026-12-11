@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ukážka prvkov — Lady Fitness</title>
+<meta name="description" content="Nezverejnená ukážka piatich prvkov pre web, CRM a prehľady Lady Fitness. Všetky údaje sú vymyslené.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--pink:#ED0D5B;--navy:#0F1D30;--blush:#FDF1F5;--white:#fff;--line:#f0dbe3;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:88px}
+body{font:400 17px/1.55 Inter,system-ui,sans-serif;color:var(--navy);background:var(--blush)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;line-height:1.2}
+h1{font-size:clamp(2rem,8vw,2.8rem);font-weight:600}
+h2{font-size:clamp(1.65rem,6vw,2rem);font-weight:500}
+h3{font-size:1.25rem;font-weight:500}
+.wrap{width:min(960px,100% - 24px);margin-inline:auto}
+header{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+header img{height:60px;width:auto;display:block}
+header span{font-weight:700;text-align:right}
+main{padding:24px 0 48px;display:grid;gap:20px}
+section{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+@media (min-width:700px){section{padding:28px}}
+.sample{justify-self:start;border:1.5px dashed var(--navy);border-radius:999px;padding:2px 12px;font-weight:700;font-size:1rem}
+
+/* 1 · segmentový prepínač */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--blush);border:1px solid var(--line);border-radius:999px;padding:4px;max-width:440px}
+.seg button{min-height:48px;min-width:48px;border:0;border-radius:999px;background:transparent;color:var(--navy);font:700 1rem Inter,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg button[aria-pressed=true]::before{content:"✓ "}
+
+/* 2 · pruh podielov */
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:3px}
+.bar i{display:block;min-width:6px}
+.k0{background:var(--navy)}
+.k1{background:repeating-linear-gradient(45deg,var(--pink) 0 6px,#ff6f9f 6px 12px)}
+.k2{background:radial-gradient(circle,var(--navy) 2px,transparent 2.5px) 0 0/10px 10px,#e6e9ee}
+.legend{list-style:none;display:grid;gap:8px}
+.legend li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center}
+.legend i{width:28px;height:28px;border-radius:8px}
+.legend b{text-align:right;white-space:nowrap}
+
+/* 3 · V skratke a tlačidlá obsahu */
+.brief{background:var(--navy);color:#fff;border-color:var(--navy)}
+.brief>ul{padding-left:20px;display:grid;gap:6px}
+.jumps{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+.brief .jumps{padding:0}
+.jumps a{display:inline-flex;align-items:center;min-height:48px;min-width:48px;padding:0 18px;border:1.5px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-weight:700}
+
+/* 4 · rozbaľovacia sekcia */
+details{border:1px solid var(--line);border-radius:14px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 16px;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.7rem;line-height:1;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{padding:0 16px 16px}
+
+/* 5 · tabuľka, na telefóne karty */
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-weight:700;padding-bottom:8px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th.n,td.n{text-align:right}
+tr.hi td{background:var(--blush)}
+tr.hi td:first-child{box-shadow:inset 5px 0 0 var(--pink)}
+.flag{display:inline-block;margin-left:8px;background:var(--navy);color:#fff;border-radius:999px;padding:0 10px;font-weight:700;font-size:1rem}
+@media (max-width:600px){
+  table,tbody,tr,td,caption{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tr{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  tr.hi{border:2px solid var(--pink);background:var(--blush)}
+  td{display:flex;justify-content:space-between;gap:16px;padding:8px 14px;border:0}
+  td::before{content:attr(data-label);font-weight:400;opacity:.8}
+  td.n{font-weight:700}
+  td.who{font-weight:700;justify-content:flex-start;gap:0}
+  td.who::before{content:none}
+  tr.hi td:first-child{box-shadow:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .bar i{transition:flex-grow .45s ease}
+}
+</style>
+<noscript><style>#obdobie,#pomocka{display:none}</style></noscript>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="logo.png" alt="Lady Fitness">
+    <span>Ukážka prvkov</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Päť prvkov na vyskúšanie</h1>
+
+  <section class="brief" aria-labelledby="h-brief">
+    <h2 id="h-brief">V skratke</h2>
+    <ul>
+      <li>Vyskúšaj si prvky prstom na telefóne.</li>
+      <li>Všetky čísla a klientky sú vymyslené.</li>
+      <li>Potom povieš, čo chceš na web, do CRM a do prehľadov.</li>
+    </ul>
+    <nav aria-label="Obsah">
+      <ul class="jumps">
+        <li><a href="#prepinac">Prepínač</a></li>
+        <li><a href="#podiely">Podiely</a></li>
+        <li><a href="#podrobnosti">Podrobnosti</a></li>
+        <li><a href="#tabulka">Tabuľka</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section id="prepinac" aria-labelledby="h-seg">
+    <h2 id="h-seg">Prepínač obdobia</h2>
+    <p id="pomocka">Ťukni na obdobie. Čísla v pruhu nižšie sa zmenia.</p>
+    <div class="seg" id="obdobie" role="group" aria-label="Obdobie">
+      <button type="button" aria-pressed="false" data-p="t">Týždeň</button>
+      <button type="button" aria-pressed="true" data-p="m">Mesiac</button>
+      <button type="button" aria-pressed="false" data-p="r">Rok</button>
+    </div>
+  </section>
+
+  <section id="podiely" aria-labelledby="h-bar">
+    <h2 id="h-bar">Ako sa míňajú vstupy</h2>
+    <span class="sample">Vzorové údaje</span>
+    <p id="sum" aria-live="polite">Za mesiac: spolu 40 vstupov.</p>
+    <div class="bar" aria-hidden="true"><i class="k0" style="flex:24"></i><i class="k1" style="flex:10"></i><i class="k2" style="flex:6"></i></div>
+    <ul class="legend">
+      <li><i class="k0" aria-hidden="true"></i><span>Využité</span><b>24 · 60 %</b></li>
+      <li><i class="k1" aria-hidden="true"></i><span>Rezervované</span><b>10 · 25 %</b></li>
+      <li><i class="k2" aria-hidden="true"></i><span>Zostáva</span><b>6 · 15 %</b></li>
+    </ul>
+  </section>
+
+  <section id="podrobnosti" aria-labelledby="h-det">
+    <h2 id="h-det">Podrobnosti</h2>
+    <details>
+      <summary>Čo znamená „Rezervované“?</summary>
+      <p>Vzorový text: vstup, ktorý má klientka dohodnutý, ale ešte ho nevyužila.</p>
+    </details>
+    <details>
+      <summary>Ako opraviť omylom zapísaný vstup?</summary>
+      <p>Vzorový text: skutočný postup doplníme po schválení. Zatiaľ TBD.</p>
+    </details>
+  </section>
+
+  <section id="tabulka" aria-labelledby="h-tab">
+    <h2 id="h-tab">Dnešný zoznam</h2>
+    <span class="sample">Vzorové údaje</span>
+    <table role="table">
+      <caption>Vstupy klientok</caption>
+      <thead role="rowgroup"><tr role="row"><th role="columnheader">Klientka</th><th role="columnheader">Permanentka</th><th role="columnheader" class="n">Využité</th><th role="columnheader" class="n">Zostáva</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell" class="who">Klientka A</td><td role="cell" data-label="Permanentka">10 vstupov</td><td role="cell" class="n" data-label="Využité">4</td><td role="cell" class="n" data-label="Zostáva">6</td></tr>
+        <tr role="row" class="hi"><td role="cell" class="who">Klientka B<span class="flag">Končí</span></td><td role="cell" data-label="Permanentka">10 vstupov</td><td role="cell" class="n" data-label="Využité">9</td><td role="cell" class="n" data-label="Zostáva">1</td></tr>
+        <tr role="row"><td role="cell" class="who">Klientka C</td><td role="cell" data-label="Permanentka">20 vstupov</td><td role="cell" class="n" data-label="Využité">7</td><td role="cell" class="n" data-label="Zostáva">13</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+// Vymyslené čísla iba na predvedenie prepínača.
+const DATA={t:['týždeň',[6,3,1]],m:['mesiac',[24,10,6]],r:['rok',[310,60,30]]};
+const buttons=[...document.querySelectorAll('#obdobie button')];
+buttons.forEach(b=>b.addEventListener('click',()=>{
+  const [name,v]=DATA[b.dataset.p],total=v.reduce((a,x)=>a+x,0);
+  buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('sum').textContent='Za '+name+': spolu '+total+' vstupov.';
+  document.querySelectorAll('.bar i').forEach((s,i)=>s.style.flexGrow=v[i]);
+  document.querySelectorAll('.legend b').forEach((n,i)=>n.textContent=v[i]+' · '+Math.round(v[i]*100/total)+' %');
+}));
+</script>
+</body>
+</html>
