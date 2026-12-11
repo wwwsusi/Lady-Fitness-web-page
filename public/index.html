@@ -244,6 +244,12 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
 @media (max-width:420px){#calc{padding:16px}#calc .chips{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}}
 @media (max-width:360px){#calc .chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* Rýchle skoky na sekcie (na telefóne a tablete; na počítači stačí horné menu) */
+.jump{display:none}
+.jump ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:16px 0}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--navy);border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem}
+@media (max-width:900px){.jump{display:block;border-bottom:1px solid var(--line)}}
+
 /* Nájdi svoj balíček */
 .find-link{margin-top:22px}
 .find-link a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
@@ -368,6 +374,19 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
     <li><small>Adresa</small>Hrnčiarska 11, Humenné<br>(na poschodí)</li>
     <li><small>Parkovanie</small>Zdarma pri fitku</li>
     <li><small>Telefón</small><a href="tel:+421908891961">+421 908 891 961</a></li>
+  </ul>
+</div>
+
+<div class="jump" role="navigation" aria-label="Skoky na sekcie">
+  <ul class="wrap">
+    <li><a href="#cennik">Cenník</a></li>
+    <li data-finder hidden><a href="#balicek">Nájdi balíček</a></li>
+    <li><a href="#galeria">Fotky</a></li>
+    <li><a href="#prva">Prvá návšteva</a></li>
+    <li><a href="#o-nas">O nás</a></li>
+    <li><a href="#viac">Zumba a seminár</a></li>
+    <li><a href="#napis">Napíš nám</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
   </ul>
 </div>
 
