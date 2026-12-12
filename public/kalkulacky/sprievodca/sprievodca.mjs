@@ -1,23 +1,23 @@
-// "Find your package" guide. Texts and the question flow live here (approved copy); what is REAL and AVAILABLE comes from the
-// CRM catalogue through the public services endpoint: a service is shown only when its lifecycle is ACTIVE/PILOT, it is AVAILABLE and has a
-// Current Price, and the price shown is the catalogue price. If the endpoint cannot be reached the guide falls back to the list below
-// (services that were ACTIVE/PILOT and AVAILABLE on 2026-11-24). Not offered on purpose: START S/M/L and IMPULZ/MOTIVÁCIA/PREMENA (proposals),
+// "Find your package" guide. Texts and the question flow live here (approved copy). Everything that is a FACT comes from the CRM catalogue
+// through the public services endpoint: a service is shown only when its lifecycle is ACTIVE/PILOT, it is AVAILABLE and has a Current Price,
+// and the price and pilot stage shown are the catalogue ones. There is no built-in price list: if the endpoint cannot be reached the guide
+// shows no prices and asks the visitor to call (same rule as the price list on the main page). Not offered on purpose: START S/M/L,
 // Membership PLUS (idea), the seminar (preparing) and the individual meal plan (paused).
 // Override for testing: <html data-api="https://example/api/public-services">
 export const PACKS = {
-  trial: { id: 'LF-SVC-001', name: 'Jednorazový vstup', price: 6, suffix: '', items: [['1 vstup do fitness', 'Prídeš, kedy ti to vyhovuje, a vyskúšaš si cvičenie v priestore len pre ženy.']], benefit: 'Vyskúšaš si fitko bez záväzku.' },
-  start: { id: 'LF-SVC-036', name: 'Lady Fitness START', price: 49, suffix: '', pilot: true, items: [
+  trial: { id: 'LF-SVC-001', name: 'Jednorazový vstup', suffix: '', items: [['1 vstup do fitness', 'Prídeš, kedy ti to vyhovuje, a vyskúšaš si cvičenie v priestore len pre ženy.']], benefit: 'Vyskúšaš si fitko bez záväzku.' },
+  start: { id: 'LF-SVC-036', name: 'Lady Fitness START', suffix: '', items: [
     ['Cca 60 minút podpory', 'Hodinu sa ti osobne venujeme: ukážeme ti, ako to u nás funguje, a odpovieme na tvoje otázky.'],
     ['InBody meranie', 'Zmeriame zloženie tvojho tela, aby si poznala svoje východiskové hodnoty.'],
     ['Orientácia vo fitness', 'Zoznámiš sa s priestorom a budeš vedieť, kde čo nájdeš.'],
     ['Ukážka 5–8 strojov alebo pomôcok', 'Prakticky si vyskúšaš najdôležitejšie stroje so správnym nastavením a technikou.'],
     ['Pripravený tréningový plán a vysvetlenie', 'Odídeš s plánom, ktorý môžeš hneď použiť.'],
   ], benefit: 'Dostaneš pomoc na začiatku a potom môžeš cvičiť sama.' },
-  ten: { id: 'LF-SVC-005', name: '10 vstupov', price: 57, suffix: '', items: [['10 vstupov', 'Desať návštev, ktoré využiješ, kedy chceš, bez mesačného záväzku.'], ['Platnosť 6 mesiacov', 'Máš pol roka na ich využitie, takže cvičíš vo vlastnom rytme.']], benefit: 'Flexibilita bez mesačného záväzku.' },
-  mem: { id: 'LF-SVC-002', name: 'Mesačná permanentka', price: 47, suffix: ' / mesiac', items: [['Pravidelný prístup do fitness', 'Chodíš, kedy ti to vyhovuje, za jednu pevnú mesačnú cenu.']], benefit: 'Jednoduché pravidelné cvičenie za pevnú cenu.' },
-  pt: { id: 'LF-SVC-015', name: 'Osobný tréning', price: 18, suffix: ' + vstup', items: [['1 individuálny tréning', 'Jedna vedená hodina len pre teba s certifikovaným trénerom, zameraná presne na to, čo potrebuješ. Vstup sa platí zvlášť.']], benefit: 'Individuálna pomoc presne podľa tvojej potreby.' },
-  grp: { id: 'LF-SVC-031', name: 'Skupinový tréning', price: 8, suffix: '', pilot: true, items: [['1 hodina vedeného kondične-silového tréningu', 'Hodina cvičenia pod vedením trénera, ktorá spája kondíciu a silu.'], ['Vstup počas tréningu', 'Vstup do fitness počas tréningu máš v cene.']], benefit: 'Odborné vedenie za nižšiu cenu než osobný tréning.' },
-  plan: { id: 'LF-SVC-030', name: 'Tréningový plán na mieru', price: 100, suffix: '', items: [['Individuálny tréningový plán', 'Plán vytvorený presne pre teba, podľa tvojich možností a potrieb.']], benefit: 'Dostaneš konkrétny plán vytvorený pre teba. Osobné tréningy si dokúpiš samostatne.' },
+  ten: { id: 'LF-SVC-005', name: '10 vstupov', suffix: '', items: [['10 vstupov', 'Desať návštev, ktoré využiješ, kedy chceš, bez mesačného záväzku.'], ['Platnosť 6 mesiacov', 'Máš pol roka na ich využitie, takže cvičíš vo vlastnom rytme.']], benefit: 'Flexibilita bez mesačného záväzku.' },
+  mem: { id: 'LF-SVC-002', name: 'Mesačná permanentka', suffix: ' / mesiac', items: [['Pravidelný prístup do fitness', 'Chodíš, kedy ti to vyhovuje, za jednu pevnú mesačnú cenu.']], benefit: 'Jednoduché pravidelné cvičenie za pevnú cenu.' },
+  pt: { id: 'LF-SVC-015', name: 'Osobný tréning', suffix: ' + vstup', items: [['1 individuálny tréning', 'Jedna vedená hodina len pre teba s certifikovaným trénerom, zameraná presne na to, čo potrebuješ. Vstup sa platí zvlášť.']], benefit: 'Individuálna pomoc presne podľa tvojej potreby.' },
+  grp: { id: 'LF-SVC-031', name: 'Skupinový tréning', suffix: '', items: [['1 hodina vedeného kondične-silového tréningu', 'Hodina cvičenia pod vedením trénera, ktorá spája kondíciu a silu.'], ['Vstup počas tréningu', 'Vstup do fitness počas tréningu máš v cene.']], benefit: 'Odborné vedenie za nižšiu cenu než osobný tréning.' },
+  plan: { id: 'LF-SVC-030', name: 'Tréningový plán na mieru', suffix: '', items: [['Individuálny tréningový plán', 'Plán vytvorený presne pre teba, podľa tvojich možností a potrieb.']], benefit: 'Dostaneš konkrétny plán vytvorený pre teba. Osobné tréningy si dokúpiš samostatne.' },
 };
 
 // Decision tree: each option leads to another question (n) or to a pack (p).
@@ -132,10 +132,10 @@ if (typeof document !== 'undefined' && document.getElementById('left')) {
   const left = document.getElementById('left');
   left.append(el('p', 'note', 'Načítavam aktuálnu ponuku…'));
   loadLive().then(services => {
-    if (services) {
-      packs = applyLive(PACKS, services); tree = prune(TREE, packs);
-      if (!tree.root.o.length) { left.replaceChildren(); document.getElementById('right').replaceChildren(el('div', 'empty', 'Sprievodca teraz nemá čo ponúknuť. Ozvi sa nám na +421 908 891 961.')); return; }
-    }
+    // No built-in price list: without the catalogue answer the guide shows nothing that looks like a price.
+    if (!services) { left.replaceChildren(); document.getElementById('right').replaceChildren(el('div', 'empty', 'Ponuku a ceny sa teraz nepodarilo načítať. Ozvi sa nám na +421 908 891 961.')); return; }
+    packs = applyLive(PACKS, services); tree = prune(TREE, packs);
+    if (!tree.root.o.length) { left.replaceChildren(); document.getElementById('right').replaceChildren(el('div', 'empty', 'Sprievodca teraz nemá čo ponúknuť. Ozvi sa nám na +421 908 891 961.')); return; }
     render();
   });
 }
