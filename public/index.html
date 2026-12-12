@@ -117,9 +117,6 @@ dialog img{max-height:76vh;border-radius:12px;margin-inline:auto}
 .quotes{display:grid;gap:12px;margin-top:24px}
 blockquote{border-left:4px solid var(--pink);background:var(--blush);padding:14px 18px;border-radius:0 12px 12px 0}
 .note{font-size:.88rem;opacity:.75;margin-top:12px}
-.versions{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding:8px 16px;background:#f6e9ee;color:var(--navy);font-size:14px}
-.versions a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:30px;white-space:nowrap;text-decoration:none}
-.versions a[aria-current]{background:#252326;color:#fff}
 .brief{background:var(--navy);color:#fff;border-radius:var(--r);padding:22px;margin-bottom:24px}
 .brief h3{font-size:1.5rem;margin-bottom:8px}
 .brief ul{padding-left:20px;display:grid;gap:6px}
@@ -544,15 +541,6 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
 </main>
 
 <footer><div class="wrap" style="align-items:center"><img src="img/logo.webp" alt="Lady Fitness" width="305" height="360" loading="lazy"><span>Lady Fitness Humenné</span><span><a href="kalkulacky/">Kalkulačky</a></span></div></footer>
-<script>
-// Prepínač verzií len pre náhľad: ?verzie=1 (pamätá sa v rámci tabu). Verejnosti sa neukáže.
-(()=>{try{if(new URLSearchParams(location.search).get('verzie')==='1')sessionStorage.setItem('lf-verzie','1');
-if(sessionStorage.getItem('lf-verzie')!=='1')return;
-const V=[['','Hlavná stránka (platná)'],['prechadzka/','Animovaná prechádzka'],['v2/','Verzia V2'],['v4/','Verzia V4'],['v5/','Verzia V5']];
-const n=document.createElement('div');n.className='versions';n.setAttribute('role','navigation');n.setAttribute('aria-label','Porovnať verzie stránky');
-V.forEach(([h,t],i)=>{const a=document.createElement('a');a.href=h||'./';a.textContent=t;if(!i)a.setAttribute('aria-current','page');n.append(a)});
-(document.querySelector('footer .wrap')||document.body).prepend(n)}catch(e){}})();
-</script>
 
 <div class="dock">
   <a href="tel:+421908891961">Zavolať</a>
