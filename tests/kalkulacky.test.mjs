@@ -61,6 +61,11 @@ test('guide: every path ends at a real pack and never at a hidden service', () =
   for (const hidden of ['START S', 'START M', 'START L', 'PLUS', 'Seminár', 'jedálniček']) assert.ok(!text.includes(hidden), hidden + ' is not offered yet');
 });
 
+test('guide: the built-in packs carry no price and no stage, those come only from the catalogue', () => {
+  for (const p of Object.values(PACKS)) { assert.equal(p.price, undefined, p.id + ' has no built-in price'); assert.equal(p.pilot, undefined, p.id + ' has no built-in stage'); }
+  assert.ok(!/\d\s?€/.test(JSON.stringify(PACKS)), 'no euro amount in the built-in texts');
+});
+
 test('guide: a stale path is cut at the first unknown option', () => {
   const { answers, pack } = walk([0, 99]);
   assert.equal(answers.length, 1);
