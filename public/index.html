@@ -99,14 +99,6 @@ td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td+td{text-align:right;white-space:nowrap;padding-left:12px;font-weight:700}
 td small{display:block;font-weight:400;font-size:.85rem;opacity:.75}
 
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.gallery button{border:0;padding:0;background:var(--blush);border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:1}
-.gallery img{width:100%;height:100%;object-fit:cover}
-dialog{border:0;padding:0;background:transparent;margin:auto;max-width:min(94vw,900px);max-height:94vh;overflow:visible}
-dialog::backdrop{background:rgba(15,29,48,.93)}
-dialog img{max-height:76vh;border-radius:12px;margin-inline:auto}
-.lb{display:flex;justify-content:center;gap:10px;margin-top:14px}
-.lb button{min-width:54px;min-height:48px;border-radius:999px;border:0;background:#fff;color:var(--navy);font:700 1rem Inter,sans-serif;cursor:pointer;padding:0 18px}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;background:#fff;border-radius:var(--r);padding:24px}
@@ -206,7 +198,6 @@ main:focus{outline:none}
 }
 
 @media (max-width:900px){
-  .gallery button:first-child{grid-column:1/-1;aspect-ratio:3/2}
 }
 
 #plans:empty{min-height:216px}
@@ -290,13 +281,13 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
   /* ceny sa iba zjavia, neposúvajú sa */
   #cennik .reveal{translate:none;transition-delay:0s}
   .btn,.card,.plan,.dock a{transition:transform .25s ease,box-shadow .25s ease,opacity .6s ease var(--d,0s),translate .6s ease var(--d,0s)}
-  .card img,.gallery img{transition:transform .5s ease}
+  .card img{transition:transform .5s ease}
   .btn:active,.dock a:active{transform:scale(.97)}
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover){
   .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,29,48,.2)}
   .card:hover,.plan:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(15,29,48,.14)}
-  .card:hover img,.gallery button:hover img{transform:scale(1.06)}
+  .card:hover img:hover img{transform:scale(1.06)}
 }
 
 @media (max-width:900px){
@@ -309,7 +300,6 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
   .plans,.steps,.about,.contact .cols,.tables{grid-template-columns:1fr}
   .about>img{max-width:420px}
   .pairs{grid-template-columns:1fr}
-  .gallery{grid-template-columns:1fr 1fr}
   .dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
   .dock a{display:grid;place-items:center;min-width:0;overflow:hidden;overflow-wrap:anywhere;text-align:center;min-height:48px;border-radius:999px;text-decoration:none;font-weight:700;font-size:min(.95rem,18px);border:1.5px solid var(--navy)}
   .dock a:first-child{background:var(--pink);border-color:var(--pink);color:#fff;font-size:min(1.17rem,20px)}
@@ -323,6 +313,36 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
   .pass{padding:0 12px;font-size:.85rem}
   #menu{padding:0 12px}
 }
+/* prehliadka fitka v sekcii Pozri sa k nám */
+.tr{margin-top:8px}
+.tr-stage{position:relative;aspect-ratio:4/5;background:var(--navy);overflow:hidden;border-radius:var(--r);touch-action:pan-y;user-select:none}
+.tr-slides{list-style:none}
+.tr-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.tr-slide.on{opacity:1;visibility:visible;transition:opacity .8s ease}
+.tr-slide img{-webkit-user-drag:none;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.tr-bg{display:none}
+.tr-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.35)}
+.tr-bar i{display:block;height:100%;background:var(--pink);transform-origin:left;transform:scaleX(0)}
+.tr-controls{display:none;align-items:center;gap:8px;padding:12px 0;flex-wrap:wrap}
+.js .tr-controls{display:flex}
+html:not(.js) .tr-stage{display:none}
+.tr-controls button{min-height:48px;min-width:48px;padding:0 14px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:700 1rem Inter,system-ui,sans-serif;cursor:pointer}
+.tr-controls .tr-play{background:#CF0A50;min-width:116px}
+.tr-count{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.tr-nojs{list-style:none;display:grid;gap:12px}
+.tr-nojs img{width:100%;border-radius:12px}
+@media (min-width:900px){
+  .tr-stage{aspect-ratio:16/9}
+  .tr-slide.p .tr-bg{display:block;position:absolute;inset:-6%;background:var(--u) center/cover;filter:blur(28px) brightness(.8)}
+  .tr-slide.p img{object-fit:contain}
+}
+@media (prefers-reduced-motion:no-preference){
+  .tr-slide.on img{animation:trkb 6.9s ease-out forwards}
+  @keyframes trkb{from{transform:scale(1)}to{transform:scale(1.035)}}
+  .tr.playing .tr-bar i{animation:trfill 5.5s linear forwards}
+  @keyframes trfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media (prefers-reduced-motion:reduce){.tr-slide,.tr-slide.on{transition:none}.tr-bar{display:none}}
 </style>
 </head>
 <body>
@@ -419,18 +439,51 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
 <section id="galeria">
   <div class="wrap">
     <h2>Pozri sa k nám</h2>
-    <p class="lead">Ťukni na fotku a zväčši si ju.</p>
-    <div class="gallery">
-      <button><img loading="lazy" src="img/g-kladky.webp" srcset="img/g-kladky-600.webp 600w, img/g-kladky.webp 1600w" sizes="(max-width:900px) 100vw, 370px" alt="Kladkové stroje v silovej zóne"></button>
-      <button><img loading="lazy" src="img/g-kardio.webp" srcset="img/g-kardio-600.webp 600w, img/g-kardio.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Kardio zóna s trenažérmi"></button>
-      <button><img loading="lazy" src="img/g-nohy.webp" srcset="img/g-nohy-600.webp 600w, img/g-nohy.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Stroje na tréning nôh pri maľbe"></button>
-      <button><img loading="lazy" src="img/g-sila.webp" srcset="img/g-sila-600.webp 600w, img/g-sila.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Lavička, jednoručky a kettlebelly"></button>
-      <button><img loading="lazy" src="img/g-sala.webp" srcset="img/g-sala-600.webp 600w, img/g-sala.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Voľná sála na cvičenie so zrkadlom"></button>
-      <button><img loading="lazy" src="img/g-kettlebell.webp" srcset="img/g-kettlebell-600.webp 600w, img/g-kettlebell.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Farebné kettlebelly"></button>
-      <button><img loading="lazy" src="img/g-recepcia.webp" srcset="img/g-recepcia-600.webp 600w, img/g-recepcia.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Recepcia Lady Fitness"></button>
-      <button><img loading="lazy" src="img/g-satna.webp" srcset="img/g-satna-600.webp 600w, img/g-satna.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Šatňa so skrinkami"></button>
-      <button><img loading="lazy" src="img/g-zrkadlo.webp" srcset="img/g-zrkadlo-600.webp 600w, img/g-zrkadlo.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Trénerka pri zrkadle" style="object-position:50% 35%"></button>
+    <p class="lead">Prejdi sa po fitku ešte pred prvou návštevou.</p>
+    <script>document.documentElement.classList.add('js')</script>
+    <div class="tr" role="region" aria-roledescription="prehliadka" aria-label="Prehliadka fitka" tabindex="0">
+      <div class="tr-stage" id="trStage">
+        <ul class="tr-slides" id="trSlides" aria-live="off">
+<li class="tr-slide on"><div class="tr-bg"></div><img loading="lazy" src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4006__1280.webp" srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4006__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4006__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Recepcia s logom Lady Fitness a diplomami na stene" decoding="async"></li>
+<li class="tr-slide" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3997__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3997__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3997__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Priestranná sála s kladkovými strojmi a lavičkami" decoding="async"></li>
+<li class="tr-slide" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3871__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3871__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3871__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Silová zóna so strojmi a závažiami pri okne, vzadu farebná maľba" decoding="async"></li>
+<li class="tr-slide" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3906__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3906__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3906__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Posilňovací stroj s modrým sedadlom pri okne" decoding="async"></li>
+<li class="tr-slide p" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4312__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4312__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4312__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Trénerka pri stroji na posilňovanie chrbta" decoding="async"></li>
+<li class="tr-slide" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3916__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3916__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3916__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Rad eliptických trenažérov pri veľkých oknách" decoding="async"></li>
+<li class="tr-slide p" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4148__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4148__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4148__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Trénerka na schodovom trenažéri" decoding="async"></li>
+<li class="tr-slide" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3936__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3936__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3936__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Cvičebný kútik s rebrinami, modrou podložkou a lavičkou" decoding="async"></li>
+<li class="tr-slide p" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4003__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4003__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4003__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Boxovacie vrece, veslárske zariadenie a lavica na stiahnutie chrbta" decoding="async"></li>
+<li class="tr-slide p" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4096__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4096__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4096__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Trénerka cvičí s odporovou gumou" decoding="async"></li>
+<li class="tr-slide p" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4262__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4262__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4262__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Trénerka v modro-zelenom úbore v sále pri maľbe" decoding="async"></li>
+<li class="tr-slide" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3897__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3897__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3897__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Farebné odporové gumy na drevenom stole" decoding="async"></li>
+<li class="tr-slide" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3927__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3927__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3927__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Police s farebnými jednoručkami" decoding="async"></li>
+<li class="tr-slide" aria-hidden="true"><div class="tr-bg"></div><img data-src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3955__1280.webp" data-srcset="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3955__1280.webp 1280w, prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3955__1920.webp 1920w" sizes="(min-width:1152px) 1120px, calc(100vw - 32px)" alt="Farebné kettlebelly v rade pri zrkadle" decoding="async"></li>
+        </ul>
+        <div class="tr-bar" aria-hidden="true"><i id="trFill"></i></div>
+      </div>
+      <div class="tr-controls">
+        <button type="button" id="trPrev" aria-label="Predchádzajúca fotka">‹ Späť</button>
+        <button type="button" id="trPlay" class="tr-play" aria-label="Pozastaviť prehliadku">Pozastaviť</button>
+        <button type="button" id="trNext" aria-label="Ďalšia fotka">Ďalej ›</button>
+        <span class="tr-count" id="trCount" aria-hidden="true">1 / 14</span>
+      </div>
     </div>
+    <noscript><ul class="tr-nojs">
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4006__1280.webp" alt="Recepcia s logom Lady Fitness a diplomami na stene" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3997__1280.webp" alt="Priestranná sála s kladkovými strojmi a lavičkami" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3871__1280.webp" alt="Silová zóna so strojmi a závažiami pri okne, vzadu farebná maľba" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3906__1280.webp" alt="Posilňovací stroj s modrým sedadlom pri okne" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4312__1280.webp" alt="Trénerka pri stroji na posilňovanie chrbta" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3916__1280.webp" alt="Rad eliptických trenažérov pri veľkých oknách" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4148__1280.webp" alt="Trénerka na schodovom trenažéri" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3936__1280.webp" alt="Cvičebný kútik s rebrinami, modrou podložkou a lavičkou" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4003__1280.webp" alt="Boxovacie vrece, veslárske zariadenie a lavica na stiahnutie chrbta" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4096__1280.webp" alt="Trénerka cvičí s odporovou gumou" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC4262__1280.webp" alt="Trénerka v modro-zelenom úbore v sále pri maľbe" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3897__1280.webp" alt="Farebné odporové gumy na drevenom stole" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3927__1280.webp" alt="Police s farebnými jednoručkami" loading="lazy"></li>
+<li><img src="prehliadka/img/LF-TASK-127__PREHLIADKA_DSC3955__1280.webp" alt="Farebné kettlebelly v rade pri zrkadle" loading="lazy"></li>
+    </ul></noscript>
   </div>
 </section>
 
@@ -559,11 +612,6 @@ V.forEach(([h,t],i)=>{const a=document.createElement('a');a.href=h||'./';a.textC
   <a href="https://www.facebook.com/profile.php?id=100057866011115" target="_blank" rel="noopener">Napísať</a>
   <a href="https://www.google.com/maps/search/?api=1&query=Lady+Fitness+Hrn%C4%8Diarska+11+Humenn%C3%A9" target="_blank" rel="noopener">Navigovať</a>
 </div>
-
-<dialog id="lightbox" aria-label="Zväčšená fotka">
-  <img alt="">
-  <div class="lb"><button data-d="-1" aria-label="Predchádzajúca">←</button><button data-close>Zavrieť</button><button data-d="1" aria-label="Ďalšia">→</button></div>
-</dialog>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -772,7 +820,7 @@ async function load(){
 load().finally(()=>{
   if(!('IntersectionObserver'in window)||!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('main h2,.lead,.card,.plan,#cennik details,.gallery button,.steps li,.about>*,.narrow details,.contact dl,.map').forEach(n=>{
+  document.querySelectorAll('main h2,.lead,.card,.plan,#cennik details,.steps li,.about>*,.narrow details,.contact dl,.map').forEach(n=>{
     n.style.setProperty('--d',([...n.parentElement.children].indexOf(n)%4)*.08+'s');
     n.classList.add('reveal');io.observe(n);
   });
@@ -794,11 +842,44 @@ $('f-copy').onclick=async()=>{
   catch{$('f-text').select();$('f-status').textContent='Označ a skopíruj text ručne.'}
 };
 
-const dlg=document.getElementById('lightbox'),big=dlg.querySelector('img'),pics=[...document.querySelectorAll('.gallery img')];
-let i=0;const show=n=>{i=(n+pics.length)%pics.length;big.src=pics[i].getAttribute('src');big.alt=pics[i].alt};
-pics.forEach((im,n)=>im.parentElement.onclick=()=>{show(n);dlg.showModal()});
-dlg.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===dlg||b?.hasAttribute('data-close'))dlg.close();else if(b)show(i+ +b.dataset.d)});
-dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+</script>
+<script>
+(()=>{
+const tour=document.querySelector('.tr'),stage=document.getElementById('trStage'),
+slides=[...document.querySelectorAll('#trSlides .tr-slide')],playBtn=document.getElementById('trPlay'),
+count=document.getElementById('trCount'),list=document.getElementById('trSlides'),fill=document.getElementById('trFill');
+const N=slides.length,SHOW=5500,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0,playing=!reduce,timer=0,visible=false;
+const load=i=>{const s=slides[(i+N)%N],im=s.querySelector('img');
+  if(im.dataset.src){im.srcset=im.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src}
+  if(s.classList.contains('p'))s.style.setProperty('--u','url('+im.getAttribute('src')+')');
+  return im};
+const ready=im=>new Promise(r=>{if(im.complete&&im.naturalWidth)return r();im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true});setTimeout(r,3000)});
+const restartBar=()=>{tour.classList.remove('playing');void fill.offsetWidth;if(playing&&visible)tour.classList.add('playing')};
+const schedule=()=>{clearTimeout(timer);if(playing&&visible&&!document.hidden)timer=setTimeout(()=>go(cur+1),SHOW)};
+async function go(n){n=(n+N)%N;const im=load(n);await ready(im);
+  slides[cur].classList.remove('on');slides[cur].setAttribute('aria-hidden','true');
+  cur=n;slides[cur].classList.add('on');slides[cur].removeAttribute('aria-hidden');
+  count.textContent=(cur+1)+' / '+N;load(cur+1);restartBar();schedule()}
+const setPlaying=p=>{playing=p;playBtn.textContent=p?'Pozastaviť':'Spustiť';
+  playBtn.setAttribute('aria-label',p?'Pozastaviť prehliadku':'Spustiť prehliadku');
+  list.setAttribute('aria-live',p?'off':'polite');restartBar();schedule()};
+document.getElementById('trNext').onclick=()=>{setPlaying(false);go(cur+1)};
+document.getElementById('trPrev').onclick=()=>{setPlaying(false);go(cur-1)};
+playBtn.onclick=()=>setPlaying(!playing);
+tour.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){setPlaying(false);go(cur+1)}else if(e.key==='ArrowLeft'){setPlaying(false);go(cur-1)}});
+let x0=null;
+stage.addEventListener('dragstart',e=>e.preventDefault());
+stage.addEventListener('pointerdown',e=>{x0=e.clientX});
+stage.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){setPlaying(false);go(cur+(d<0?1:-1))}});
+stage.addEventListener('pointercancel',()=>{x0=null});
+document.addEventListener('visibilitychange',()=>{restartBar();schedule()});
+let loaded=false;
+if('IntersectionObserver'in window){
+  new IntersectionObserver(([en])=>{visible=en.isIntersecting;if(visible&&!loaded){loaded=true;load(1)}restartBar();schedule()},{threshold:.4,rootMargin:'300px 0px'}).observe(stage);
+}else{visible=true;load(1)}
+setPlaying(playing);
+})();
 </script>
 </body>
 </html>
