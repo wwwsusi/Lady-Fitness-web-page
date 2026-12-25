@@ -24,3 +24,4 @@ main{padding-top:24px}
 }
 @media (max-width:360px){.col-in{flex:1 1 100%!important;min-width:0}.seg{flex-wrap:wrap}.seg button{flex:1 1 40px;min-width:0;padding:0 4px}}
 @media (max-width:360px){.num{flex-wrap:wrap}}
+@media (max-width:360px){.left{min-width:0!important;flex:1 1 100%!important}}
