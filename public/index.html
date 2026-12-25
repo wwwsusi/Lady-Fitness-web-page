@@ -86,7 +86,7 @@ nav a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-dec
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
-.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
 
 .card div{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card p{font-size:.97rem}
@@ -228,7 +228,7 @@ main:focus{outline:none}
 .terms{display:block;font-size:.85rem;font-weight:400;opacity:.75}
 .extra h3{margin-bottom:8px}
 .extra .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.extra img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.extra img{border-radius:12px;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .extra img.product{aspect-ratio:1;object-fit:contain}
 .extra a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .extra .cards{align-items:start}
@@ -256,7 +256,17 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
 /* Nájdi svoj balíček */
 .find-link{margin-top:22px}
 .find-link a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-#balicek{padding-top:0}
+#vyber{padding-top:0}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pack{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+.pack .price{font-size:2rem;color:var(--pink)}
+.pack ul{padding-left:20px;display:grid;gap:6px}
+.pack .btn{margin-top:auto;align-self:flex-start}
+.pack .who{font-weight:700}
+.start-offer{margin-top:28px;background:#fff;border:1.5px solid var(--pink);border-radius:var(--r);padding:20px}
+.start-offer h3{margin-bottom:6px}
+#price-note:empty{display:none}
+@media (max-width:900px){.packs{grid-template-columns:1fr}}
 .finder{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;background:var(--navy);border-radius:var(--r);padding:24px;color:#fff}
 .finder fieldset{border:0;min-width:0}
 .finder fieldset+fieldset,.finder .disc{margin-top:20px}
@@ -363,7 +373,7 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
   <img src="img/uvod-2.webp" alt="Trénerka pri sťahovaní hornej kladky vo fitku" width="1122" height="1402" fetchpriority="high">
   <div class="wrap">
     <h1>Tvoja sila. <span>Tvoj priestor.</span></h1>
-    <p>Dámske fitness v Humennom. Cvič vlastným tempom, s podporou a v kruhu žien, ktoré ti rozumejú.</p>
+    <p>Jediné fitko len pre ženy v Humennom. Začni tam, kde práve si.</p>
     <div class="cta">
       <a class="btn" href="#prva">Prvá návšteva</a>
       <a class="btn ghost" href="#cennik">Cenník</a>
@@ -383,7 +393,8 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
 <div class="jump" role="navigation" aria-label="Skoky na sekcie">
   <ul class="wrap">
     <li><a href="#cennik">Cenník</a></li>
-    <li data-finder hidden><a href="#balicek">Nájdi balíček</a></li>
+    <li data-packs hidden><a href="#balicky">Balíčky</a></li>
+    <li data-finder hidden><a href="#vyber">Čo je pre mňa?</a></li>
     <li><a href="#galeria">Fotky</a></li>
     <li><a href="#prva">Prvá návšteva</a></li>
     <li><a href="#o-nas">O nás</a></li>
@@ -398,13 +409,21 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
     <h2>Čo u nás nájdeš</h2>
     <p class="lead">Nemusíš mať hotový plán ani skúsenosti. Vyber si, ako chceš začať.</p>
     <div class="cards" id="cards"></div>
-    <p class="find-link" data-finder hidden>Nevieš, čo si vybrať? <a href="#balicek">Nájdi svoj balíček</a></p>
+    <p class="find-link" data-finder hidden>Nevieš, čo si vybrať? <a href="#vyber">Čo je pre mňa?</a></p>
   </div>
 </section>
 
-<section id="balicek" data-finder hidden>
+<section id="balicky" class="tint" data-packs hidden>
   <div class="wrap">
-    <h2>Nájdi svoj balíček</h2>
+    <h2>Balíčky</h2>
+    <p class="lead">Tri balíčky pre ženy, ktoré chcú začať s vedením. Každý má jednu cenu.</p>
+    <div class="packs" id="packs"></div>
+  </div>
+</section>
+
+<section id="vyber" data-finder hidden>
+  <div class="wrap">
+    <h2>Čo je pre mňa?</h2>
     <p class="lead">Vyber, čo potrebuješ. Cenu a podmienky uvidíš hneď.</p>
     <div class="finder">
       <div id="steps"></div>
@@ -417,7 +436,6 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
   <div class="wrap">
     <h2>Cenník</h2>
     <p class="lead" id="price-note" role="status">Načítavam aktuálne ceny…</p>
-    <div class="brief" id="brief" hidden><h3>V skratke</h3><ul></ul></div>
     <div class="plans" id="plans"></div>
     <div id="terms"></div>
     <details id="full" hidden>
@@ -454,7 +472,11 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
       <li><h3>Dohodneme sa</h3><p>Prejdeme možnosti, termín a cenu.</p></li>
       <li><h3>Príď cvičiť</h3><p>Zober si pohodlné oblečenie, čistú športovú obuv, uterák a vodu. Máme šatňu aj sprchy.</p></li>
     </ol>
-    <p style="margin-top:28px"><a class="btn" href="tel:+421908891961">Zavolať a dohodnúť sa</a></p>
+    <div class="start-offer">
+      <h3>Najlepší začiatok: Lady Fitness START</h3>
+      <p>Asi 60 minút so zaškolenou osobou: meranie tela, zoznámenie s fitkom, ukážka strojov a pripravený tréningový plán. <b id="start-price"></b></p>
+    </div>
+    <p style="margin-top:28px"><a class="btn" href="tel:+421908891961">Zavolať a dohodnúť</a></p>
   </div>
 </section>
 
@@ -465,7 +487,6 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
       <h2>Fitko, ktoré vzniklo z lásky k pohybu</h2>
       <p>Lady Fitness založila trénerka s rokmi skúseností, viacerými certifikátmi a osobným prístupom ku každej žene. Od roku 2019 vytvára v Humennom miesto iba pre ženy, kde sa môžeš učiť, posilňovať a cítiť sa dobre bez porovnávania.</p>
       <div class="quotes">
-        <blockquote>„Príjemné super ľudia a človek sa tam cíti ako doma.“</blockquote>
         <blockquote>„Pani, ktorá je veľmi zlatá a poradí, ako správne cvičiť.“</blockquote>
         <blockquote>„Super atmosféra, super trénerka.“</blockquote>
       </div>
@@ -587,6 +608,7 @@ const SOURCE={url:'https://aptqqxshslbzxrtsnyxb.supabase.co',key:'sb_publishable
 
 // Texty a fotky patria webu. Karta sa ukáže, iba ak je služba v databáze aktívna.
 const CARDS={
+ 'LF-SVC-036':['Lady Fitness START','img/g-recepcia-600.webp','Recepcia Lady Fitness','Prvý krok: 60 minút so zaškolenou osobou, meranie tela, ukážka strojov a tréningový plán.'],
  'LF-SVC-015':['Osobný tréning','img/osobny.webp','Trénerka sa smeje na lavičke pri multipresse','Technika, istota pri strojoch a tréning podľa tvojho cieľa.'],
  'LF-SVC-030':['Tréningový plán na mieru','img/plan.webp','Trénerka cvičí s expandérom','Plán vytvorený pre teba. Osobné tréningy si dokúpiš samostatne.']
 };
@@ -596,12 +618,13 @@ const per=s=>s.units>1&&['vstup','mesiac'].includes(s.unit)?eur(s.price_eur/s.un
 
 // Výrez fotiek na výšku v kartách
 const POS={'img/osobny.webp':'65% 45%','img/plan.webp':'45% 24%'};
+const DIMS={'img/fitness.webp':[1100,733],'img/g-recepcia-600.webp':[600,400]};
 const cardEl=(title,img,alt,text,price)=>el('article',{className:'card'},
-  el('img',{src:img,alt,width:img==='img/fitness.webp'?1100:733,height:img==='img/fitness.webp'?733:1100,style:'object-position:'+(POS[img]||'50% 50%')}),
+  el('img',{src:img,alt,width:(DIMS[img]||[733,1100])[0],height:(DIMS[img]||[733,1100])[1],style:'object-position:'+(POS[img]||'50% 50%')}),
   el('div',{},el('h3',{textContent:title}),el('p',{textContent:text}),...(price?[el('b',{textContent:price})]:[])));
 const FITNESS=['Fitness','img/fitness.webp','Posilňovňa so strojmi a veľkými oknami','Silové stroje aj kardio zóna. Príď jednorazovo alebo na permanentku.'];
 // Pri výpadku databázy ukážeme karty bez ceny. Ceny nikdy nevymýšľame.
-const cardsWithoutPrice=()=>$('cards').replaceChildren(cardEl(...FITNESS),...Object.values(CARDS).map(c=>cardEl(...c)));
+const cardsWithoutPrice=()=>$('cards').replaceChildren(cardEl(...CARDS['LF-SVC-036']),cardEl(...FITNESS),cardEl(...CARDS['LF-SVC-015']),cardEl(...CARDS['LF-SVC-030']));
 
 // Podmienky balíčkov podľa Control Center (LF-SVC-037 až 039). web_services() ich nevracia.
 const PACKS=['LF-SVC-037','LF-SVC-038','LF-SVC-039'];
@@ -609,13 +632,20 @@ const TODAY=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bratislava'}).form
 const packTerms=s=>PACKS.includes(s.code)?[TODAY<'2026-12-15'&&'Predaj od 15. 12. 2026',TODAY<'2027-01-01'&&'Využívanie od 1. 1. 2027','Začať treba do 3 mesiacov od kúpy'].filter(Boolean).join(' · '):'';
 
 function render(list){
-  list=list.map(s=>NAMES[s.code]?{...s,name:NAMES[s.code]}:s);
+  list=list.map(s=>({...s,name:NAMES[s.code]||s.name.replace(/(Š|š)tudent(\s*\/\s*)senior/g,'$1tudentka$2seniorka')}));
   const adult=s=>s.category==='Dospelí', discount=s=>s.category.startsWith('Študenti');
   const entry=s=>(adult(s)||discount(s))&&['vstup','mesiac'].includes(s.unit);
   const card=cardEl;
   const entries=list.filter(s=>entry(s)&&adult(s));
-  if(entries.length)$('cards').append(card(...FITNESS,'od '+eur(Math.min(...entries.map(s=>s.price_eur)))));
-  for(const s of list)if(CARDS[s.code])$('cards').append(card(...CARDS[s.code],eur(s.price_eur)+(s.unit==='hodina'?' / hodina':'')));
+  const priced=c=>{const x=list.find(v=>v.code===c);return x&&card(...CARDS[c],eur(x.price_eur)+(x.unit==='hodina'?' / hodina':''))};
+  $('cards').append(...[priced('LF-SVC-036'),entries.length&&card(...FITNESS,'od '+eur(Math.min(...entries.map(s=>s.price_eur)))),priced('LF-SVC-015'),priced('LF-SVC-030')].filter(Boolean));
+  const start=list.find(x=>x.code==='LF-SVC-036');if(start)$('start-price').textContent='Cena '+eur(start.price_eur)+'.';
+  // Balíčky: vlastná sekcia
+  const packList=list.filter(x=>PACKS.includes(x.code));
+  $('packs').replaceChildren(...packList.map(x=>el('article',{className:'pack'},el('h3',{textContent:x.name}),el('div',{className:'price',textContent:eur(x.price_eur)}),
+    el('p',{className:'who',textContent:PACK_WHO[x.code]}),el('ul',{},...FACTS[x.code].map(t=>el('li',{textContent:t}))),
+    el('p',{className:'note',textContent:packTerms(x)}),el('a',{className:'btn',href:'tel:+421908891961',textContent:'Zavolať a dohodnúť'}))));
+  document.querySelectorAll('[data-packs]').forEach(n=>n.hidden=!packList.length);
 
   for(const [code,note] of [['LF-SVC-001','Na vyskúšanie.'],['LF-SVC-002','Na pravidelné cvičenie.'],['LF-SVC-005','']]){
     const s=list.find(x=>x.code===code); if(!s)continue;
@@ -645,13 +675,8 @@ function render(list){
 
 // ---- V skratke a podmienky nad celým cenníkom (len to, čo je v ponuke) ----
 function summary(list){
-  const get=c=>list.find(s=>s.code===c), one=get('LF-SVC-001'), month=get('LF-SVC-002');
+  const get=c=>list.find(s=>s.code===c);
   const disc=get('LF-SVC-011')||get('LF-SVC-012'), packs=list.filter(s=>PACKS.includes(s.code));
-  const lines=[one&&'Jednorazový vstup stojí '+eur(one.price_eur)+'.',
-    month&&'Mesačná permanentka stojí '+eur(month.price_eur)+'.',
-    disc&&'Študentky do 18 a seniorky nad 60 rokov majú zľavu.'].filter(Boolean);
-  $('brief').hidden=!lines.length;
-  $('brief').querySelector('ul').replaceChildren(...lines.map(t=>el('li',{textContent:t})));
   const item=(q,a)=>el('details',{},el('summary',{textContent:q}),el('div',{className:'in',textContent:a}));
   $('terms').replaceChildren(...[
     list.some(s=>['mesiac','vstup'].includes(s.unit))&&item('Ako dlho platí permanentka?','Časová permanentka platí od kúpy toľko mesiacov, na koľko si ju kúpiš. Viacvstupová permanentka platí 6 mesiacov od prvého použitia.'),
@@ -666,12 +691,16 @@ function summary(list){
 const pick={need:null,sub:null,size:null,disc:false};
 const plural=(n,a,b,c)=>n===1?a:n<5?b:c;
 // Názvy pre web tam, kde je v databáze interný názov.
+const PACK_WHO={'LF-SVC-037':'Pre nové alebo vracajúce sa klientky, ktoré chcú štart s vedením.','LF-SVC-038':'Pre klientky, ktoré chcú vedený štart a vzdelávanie.','LF-SVC-039':'Pre klientky, ktoré chcú najkomplexnejšiu podporu.'};
 const NAMES={'LF-SVC-036':'Lady Fitness START'};
 const FACTS={
  'LF-SVC-041':['Jedno meranie telesnej kompozície (InBody)','Krátke vysvetlenie výsledkov'],
  'LF-SVC-036':['Asi 60 minút so zaškolenou osobou','Meranie tela InBody a krátke vysvetlenie výsledkov','Zoznámenie s fitkom','Praktická ukážka 5–8 strojov alebo pomôcok','Pripravený tréningový plán a vysvetlenie, ako ho používať','Vstup do fitka počas STARTu je v cene'],
  'LF-SVC-015':['1 osobný tréning s trénerkou','Vstup nie je v cene: potrebuješ permanentku alebo jednorazový vstup'],
  'LF-SVC-030':['Tréningový plán vytvorený pre teba','Osobné tréningy nie sú v cene, dokúpiš si ich samostatne'],
+ 'LF-SVC-037':['Zaškolenie START (asi 60 minút)','3 skupinové tréningy na hudbu','1-mesačná permanentka','Skupinové tréningy sa využijú po ich spustení'],
+ 'LF-SVC-038':['2-mesačná permanentka','2 osobné tréningy','Seminár „Poznaj svoje telo“','Meranie telesnej kompozície','Termín seminára oznámime'],
+ 'LF-SVC-039':['3-mesačná permanentka','3 osobné tréningy','Tréningový plán na mieru','Seminár „Poznaj svoje telo“','3× meranie telesnej kompozície','Termín seminára oznámime'],
  'LF-SVC-019':['Zumba priamo vo vašej materskej škole','Cena je za jednu hodinu']
 };
 const facts=s=>FACTS[s.code]||(s.unit==='mesiac'?['Platí '+s.units+' '+plural(+s.units,'mesiac','mesiace','mesiacov')+' od kúpy']
@@ -680,12 +709,13 @@ const facts=s=>FACTS[s.code]||(s.unit==='mesiac'?['Platí '+s.units+' '+plural(+
 function finder(list){
   const has=c=>list.find(s=>s.code===c), adult=u=>list.filter(s=>s.category==='Dospelí'&&s.unit===u).sort((a,b)=>a.units-b.units);
   const single=has('LF-SVC-001'), multi=adult('vstup').filter(s=>s.units>1), months=adult('mesiac');
+  const packs=list.filter(s=>PACKS.includes(s.code));
   const coach=[['LF-SVC-036','Potrebujem začať'],['LF-SVC-015','Osobný tréning'],['LF-SVC-030','Plán na mieru'],['LF-SVC-041','Meranie tela']].filter(([c])=>has(c));
   const known=s=>['Dospelí'].includes(s.category)||s.category.startsWith('Študenti')||FACTS[s.code];
   const other=list.filter(s=>!known(s));
   const freq=[single&&['once','Občas'],multi.length&&['some','Nepravidelne'],months.length&&['regular','Pravidelne']].filter(Boolean);
   const needs=[freq.length&&['self','Chcem cvičiť sama'],coach.length&&['coach','Chcem pomoc'],
-    other.length&&['other','Ďalšie služby']].filter(Boolean); // detská Zumba je pre škôlky, do výberu klientky nepatrí
+    packs.length&&['pack','Balíček'],other.length&&['other','Ďalšie služby']].filter(Boolean); // detská Zumba je pre škôlky, do výberu klientky nepatrí
   document.querySelectorAll('[data-finder]').forEach(n=>n.hidden=!needs.length);
 
   const group=(legend,key,options,value)=>el('fieldset',{className:'appear'},el('legend',{textContent:legend}),
@@ -699,7 +729,7 @@ function finder(list){
   function chosen(){
     const d=c=>pick.disc&&has(c);
     if(pick.need==='coach')return has(pick.sub);
-    if(pick.need==='other')return has(pick.sub);
+    if(pick.need==='other'||pick.need==='pack')return has(pick.sub);
     if(pick.need!=='self')return;
     if(pick.sub==='once')return d('LF-SVC-011')||single;
     if(pick.sub==='some')return multi.find(s=>s.code===pick.size)||multi[0];
@@ -720,6 +750,7 @@ function finder(list){
       }
     }
     if(pick.need==='coach')steps.push(group('Akú pomoc chceš?','sub',coach,pick.sub));
+    if(pick.need==='pack')steps.push(group('Ktorý balíček?','sub',packs.map(s=>[s.code,s.name]),pick.sub));
     if(pick.need==='other')steps.push(group('Ktorú službu?','sub',other.map(s=>[s.code,s.name]),pick.sub));
     // animuje sa iba to, čo je po poslednej voľbe nové
     const order={need:1,sub:2,size:3,disc:9};
@@ -727,7 +758,7 @@ function finder(list){
     $('steps').replaceChildren(...steps);
 
     const s=chosen();
-    if(!s){$('result').replaceChildren(el('div',{className:'res-empty',textContent:'Tu sa zobrazí tvoj balíček a cena.'}))}
+    if(!s){$('result').replaceChildren(el('div',{className:'res-empty',textContent:'Tu sa zobrazí tvoja ponuka a cena.'}))}
     else{
       const price=el('div',{className:'price',textContent:eur(s.price_eur)});
       const extra=s.code==='LF-SVC-015'?'+ vstup':s.unit==='hodina'?'za hodinu':per(s);
@@ -760,7 +791,7 @@ async function load(){
   try{
     const r=await fetch(SOURCE.url+'/rest/v1/rpc/web_services',{method:'POST',headers:{apikey:SOURCE.key,'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(8000)});
     if(!r.ok)throw new Error(r.status);
-    render(await r.json());$('price-note').textContent='Aktuálna ponuka a ceny.';
+    render(await r.json());$('price-note').textContent='';
   }catch(e){
     // Zámerne bez záložného cenníka, aby web nikdy neukázal neaktuálne ceny.
     $('plans').classList.add('failed');
