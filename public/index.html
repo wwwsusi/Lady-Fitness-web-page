@@ -132,7 +132,7 @@ blockquote{border-left:4px solid var(--navy);background:var(--blush);padding:14p
 .brief{background:var(--navy);color:#fff;border-radius:var(--r);padding:22px;margin-bottom:24px}
 .brief h3{font-size:1.5rem;margin-bottom:8px}
 .brief ul{padding-left:20px;display:grid;gap:6px}
-#terms{display:grid;gap:10px;margin-top:24px}
+#terms{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
 
 .narrow{max-width:760px}
 .contact{background:var(--navy);color:#fff}
@@ -240,7 +240,7 @@ main:focus{outline:none}
 .extra .cards{align-items:stretch}
 #doplnky{background:none;border-style:dashed}
 @media (max-width:900px){
-  .extra .cards{grid-template-columns:1fr;gap:10px}
+  .extra .cards{grid-template-columns:minmax(0,1fr);gap:10px}
   .extra .box{padding:14px 16px;gap:6px}
   .extra .box ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;list-style:none;padding:0!important;font-size:.875rem}
   #doplnky img{display:none}
@@ -332,7 +332,7 @@ main:focus{outline:none}
   nav ul{flex-direction:column;gap:0}
   nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
   .info ul,.cards{grid-template-columns:1fr 1fr}
-  .plans,.steps,.about,.contact .cols,.tables{grid-template-columns:1fr}
+  .plans,.steps,.about,.contact .cols,.tables{grid-template-columns:minmax(0,1fr)}
   .about>img{max-width:420px}
   .pairs{grid-template-columns:1fr}
   .dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
@@ -351,6 +351,10 @@ main:focus{outline:none}
   .info ul,.cards,.packs{grid-template-columns:minmax(0,1fr)}
   .card{grid-template-columns:88px minmax(0,1fr)}
   .steps li{grid-template-columns:minmax(0,1fr)}
+  td+td{white-space:normal}
+  .extra .box ul{grid-template-columns:minmax(0,1fr)}
+  .cta .btn,.cta button{flex:1 1 100%;min-width:0;padding:0 12px}
+  details>.in,summary{overflow-wrap:anywhere}
   .btn,.chip{max-width:100%;text-align:center}
 }
 </style>
