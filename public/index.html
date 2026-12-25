@@ -14,10 +14,22 @@
 <meta property="og:description" content="Tvoja sila. Tvoj priestor. Dámske fitness na Hrnčiarskej 11 v Humennom.">
 <meta property="og:image" content="https://wwwsusi.github.io/Lady-Fitness-web-page/img/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"Lady Fitness Humenné","url":"https://wwwsusi.github.io/Lady-Fitness-web-page/","telephone":"+421908891961","address":{"@type":"PostalAddress","streetAddress":"Hrnčiarska 11","addressLocality":"Humenné","addressCountry":"SK"},"sameAs":["https://www.facebook.com/profile.php?id=100057866011115"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Oswald;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/oswald-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Oswald;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/oswald-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Oswald;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oswald-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Oswald;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Oswald;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/oswald-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Oswald;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/oswald-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+[hidden]{display:none!important}
 :root{--pink:#ED0D5B;--navy:#0F1D30;--blush:#FDF1F5;--white:#fff;--line:#f0dbe3;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -129,6 +141,8 @@ blockquote{border-left:4px solid var(--pink);background:var(--blush);padding:14p
 .contact dt{font-size:.85rem;color:#ffb3cc}
 .contact dd{font-size:1.15rem;font-weight:500}
 .map{border:0;width:100%;min-height:340px;height:100%;border-radius:var(--r);background:#fff}
+div.map{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:24px;border:1px solid var(--line);background:var(--blush)}
+div.map small{opacity:.75}
 footer{padding:28px 0;font-size:.9rem}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
@@ -359,7 +373,7 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
 
 <div class="info">
   <ul class="wrap">
-    <li><small id="today-label">Dnes otvorené</small><span id="today">Po–Pi 6:00–19:30, So–Ne 8:00–16:30</span></li>
+    <li><small>Otváracie hodiny</small>Po–Pi 6:00–19:30<br>So–Ne 8:00–16:30</li>
     <li><small>Adresa</small>Hrnčiarska 11, Humenné<br>(na poschodí)</li>
     <li><small>Parkovanie</small>Zdarma pri fitku</li>
     <li><small>Telefón</small><a href="tel:+421908891961">+421 908 891 961</a></li>
@@ -418,15 +432,15 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
     <h2>Pozri sa k nám</h2>
     <p class="lead">Ťukni na fotku a zväčši si ju.</p>
     <div class="gallery">
-      <button><img loading="lazy" src="img/g-kladky.webp" srcset="img/g-kladky-600.webp 600w, img/g-kladky.webp 1600w" sizes="(max-width:900px) 100vw, 370px" alt="Kladkové stroje v silovej zóne"></button>
-      <button><img loading="lazy" src="img/g-kardio.webp" srcset="img/g-kardio-600.webp 600w, img/g-kardio.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Kardio zóna s trenažérmi"></button>
-      <button><img loading="lazy" src="img/g-nohy.webp" srcset="img/g-nohy-600.webp 600w, img/g-nohy.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Stroje na tréning nôh pri maľbe"></button>
-      <button><img loading="lazy" src="img/g-sila.webp" srcset="img/g-sila-600.webp 600w, img/g-sila.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Lavička, jednoručky a kettlebelly"></button>
-      <button><img loading="lazy" src="img/g-sala.webp" srcset="img/g-sala-600.webp 600w, img/g-sala.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Voľná sála na cvičenie so zrkadlom"></button>
-      <button><img loading="lazy" src="img/g-kettlebell.webp" srcset="img/g-kettlebell-600.webp 600w, img/g-kettlebell.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Farebné kettlebelly"></button>
-      <button><img loading="lazy" src="img/g-recepcia.webp" srcset="img/g-recepcia-600.webp 600w, img/g-recepcia.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Recepcia Lady Fitness"></button>
-      <button><img loading="lazy" src="img/g-satna.webp" srcset="img/g-satna-600.webp 600w, img/g-satna.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Šatňa so skrinkami"></button>
-      <button><img loading="lazy" src="img/g-zrkadlo.webp" srcset="img/g-zrkadlo-600.webp 600w, img/g-zrkadlo.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Trénerka pri zrkadle" style="object-position:50% 35%"></button>
+      <button><img loading="lazy" width="1600" height="1066" src="img/g-kladky.webp" srcset="img/g-kladky-600.webp 600w, img/g-kladky.webp 1600w" sizes="(max-width:900px) 100vw, 370px" alt="Kladkové stroje v silovej zóne"></button>
+      <button><img loading="lazy" width="1600" height="1066" src="img/g-kardio.webp" srcset="img/g-kardio-600.webp 600w, img/g-kardio.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Kardio zóna s trenažérmi"></button>
+      <button><img loading="lazy" width="1600" height="1066" src="img/g-nohy.webp" srcset="img/g-nohy-600.webp 600w, img/g-nohy.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Stroje na tréning nôh pri maľbe"></button>
+      <button><img loading="lazy" width="1600" height="1066" src="img/g-sila.webp" srcset="img/g-sila-600.webp 600w, img/g-sila.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Lavička, jednoručky a kettlebelly"></button>
+      <button><img loading="lazy" width="1066" height="1600" src="img/g-sala.webp" srcset="img/g-sala-600.webp 600w, img/g-sala.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Voľná sála na cvičenie so zrkadlom"></button>
+      <button><img loading="lazy" width="1600" height="1066" src="img/g-kettlebell.webp" srcset="img/g-kettlebell-600.webp 600w, img/g-kettlebell.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Farebné kettlebelly"></button>
+      <button><img loading="lazy" width="1600" height="1066" src="img/g-recepcia.webp" srcset="img/g-recepcia-600.webp 600w, img/g-recepcia.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Recepcia Lady Fitness"></button>
+      <button><img loading="lazy" width="1600" height="1066" src="img/g-satna.webp" srcset="img/g-satna-600.webp 600w, img/g-satna.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Šatňa so skrinkami"></button>
+      <button><img loading="lazy" width="1066" height="1600" src="img/g-zrkadlo.webp" srcset="img/g-zrkadlo-600.webp 600w, img/g-zrkadlo.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Trénerka pri zrkadle" style="object-position:50% 35%"></button>
     </div>
   </div>
 </section>
@@ -476,7 +490,6 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
     <h2>Okrem cvičenia</h2>
     <div class="cards">
       <article class="box" id="zumba">
-        <img loading="lazy" src="photos/detska-zumba.jpg" alt="Skupina detí po cvičení">
         <h3>Detská Zumba pre škôlky</h3>
         <p>Pre súkromné materské školy. Prídeme za deťmi priamo k nim.</p>
         <a href="#napis" data-topic="Spolupráca — detská Zumba">Prebrať spoluprácu</a>
@@ -491,7 +504,7 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
         <a href="#napis" data-topic="Záujem o seminár">Mám záujem</a>
       </article>
       <article class="box" id="doplnky">
-        <img class="product" loading="lazy" src="products/pro8.png" alt="Doplnok PRO 8 od ProSupplements">
+        <img class="product" loading="lazy" src="products/pro8.webp" width="484" height="724" alt="Doplnok PRO 8 od ProSupplements">
         <h3>Doplnky výživy</h3>
         <p>Klientky Lady Fitness majú na vybrané doplnky ProSupplements zvýhodnené ceny. Aktuálnu ponuku zistíš na recepcii. Doplnky nenahrádzajú pestrú stravu.</p>
         <a href="https://prosupplements.sk" target="_blank" rel="noopener">prosupplements.sk</a>
@@ -503,7 +516,7 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
 <section id="napis" class="tint">
   <div class="wrap narrow">
     <h2>Napíš nám</h2>
-    <p class="lead">Priprav si správu a pošli ju cez SMS alebo Facebook. Web nič neodosiela ani neukladá, nepíš sem zdravotné informácie.</p>
+    <p class="lead">Priprav si správu a pošli ju cez Messenger alebo SMS. Web nič neodosiela ani neukladá, nepíš sem zdravotné informácie.</p>
     <form class="form" id="msg-form">
       <label>O čo máš záujem?
         <select id="f-topic">
@@ -517,7 +530,7 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
     <div id="draft" hidden>
       <label for="f-text"><b>Tvoja správa</b></label>
       <div class="form"><textarea id="f-text" rows="5" readonly></textarea></div>
-      <div class="cta"><a class="btn" id="f-sms" href="#">Otvoriť v SMS</a><button type="button" class="btn line" id="f-copy">Skopírovať text</button></div>
+      <div class="cta"><a class="btn" id="f-sms" href="#" hidden>Otvoriť v SMS</a><a class="btn" id="f-msgr" href="https://m.me/100057866011115" target="_blank" rel="noopener">Otvoriť Messenger</a><button type="button" class="btn line" id="f-copy">Skopírovať text</button></div>
       <p id="f-status" role="status"></p>
     </div>
   </div>
@@ -532,10 +545,15 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
         <div><dt>Pondelok – piatok</dt><dd>6:00 – 19:30</dd></div>
         <div><dt>Sobota – nedeľa</dt><dd>8:00 – 16:30</dd></div>
         <div><dt>Telefón</dt><dd><a href="tel:+421908891961">+421 908 891 961</a></dd></div>
+        <div><dt>Sviatky</dt><dd>Cez sviatky si hodiny over telefonicky.</dd></div>
         <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100057866011115" target="_blank" rel="noopener">Lady Fitness — oznamy a správy</a></dd></div>
       </dl>
     </div>
-    <iframe class="map" title="Mapa: Hrnčiarska 11, Humenné" loading="lazy" src="https://www.google.com/maps?q=Hrn%C4%8Diarska+11,+Humenn%C3%A9&output=embed"></iframe>
+    <div class="map" id="map">
+      <p><b>Hrnčiarska 11, Humenné</b><br>vstup na poschodí</p>
+      <div class="cta"><button type="button" class="btn" id="map-show">Zobraziť mapu</button><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Lady+Fitness+Hrn%C4%8Diarska+11+Humenn%C3%A9" target="_blank" rel="noopener">Navigovať</a></div>
+      <small>Mapa sa načíta od Googlu až po ťuknutí.</small>
+    </div>
   </div>
 </section>
 </main>
@@ -544,7 +562,7 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
 
 <div class="dock">
   <a href="tel:+421908891961">Zavolať</a>
-  <a href="https://www.facebook.com/profile.php?id=100057866011115" target="_blank" rel="noopener">Napísať</a>
+  <a href="https://m.me/100057866011115" target="_blank" rel="noopener">Napísať</a>
   <a href="https://www.google.com/maps/search/?api=1&query=Lady+Fitness+Hrn%C4%8Diarska+11+Humenn%C3%A9" target="_blank" rel="noopener">Navigovať</a>
 </div>
 
@@ -562,18 +580,6 @@ nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('#nav,#menu'))setMenu(false)});
 
-// Otváracie hodiny podľa času na Slovensku (sviatky a výnimky nezohľadňuje).
-const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bratislava',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
-const fmt=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
-const HOURS={week:[360,1170],weekend:[480,990]},DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-function openState(day,now){
-  const hours=d=>HOURS[d%6===0?'weekend':'week'],[from,to]=hours(day);
-  if(now>=from&&now<to)return['Teraz otvorené','Dnes do '+fmt(to)];
-  if(now<from)return['Teraz zatvorené','Otvárame dnes o '+fmt(from)];
-  return['Teraz zatvorené','Otvárame zajtra o '+fmt(hours((day+1)%7)[0])];
-}
-[$('today-label').textContent,$('today').textContent]=openState(DAYS.indexOf(p.weekday),+p.hour*60+ +p.minute);
-
 // ---- Služby z databázy ----
 // Verejný (publishable) kľúč smie byť v kóde webu. Umožňuje iba volanie web_services(),
 // pozri supabase/web_services.sql. Tajný (service_role) kľúč sem nikdy nepatrí.
@@ -588,6 +594,15 @@ const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(t
 const eur=v=>new Intl.NumberFormat('sk-SK',{maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(+v)?0:2}).format(v)+' €';
 const per=s=>s.units>1&&['vstup','mesiac'].includes(s.unit)?eur(s.price_eur/s.units)+' / '+s.unit:s.unit==='hodina'?'cena za hodinu':'';
 
+// Výrez fotiek na výšku v kartách
+const POS={'img/osobny.webp':'65% 45%','img/plan.webp':'45% 24%'};
+const cardEl=(title,img,alt,text,price)=>el('article',{className:'card'},
+  el('img',{src:img,alt,width:img==='img/fitness.webp'?1100:733,height:img==='img/fitness.webp'?733:1100,style:'object-position:'+(POS[img]||'50% 50%')}),
+  el('div',{},el('h3',{textContent:title}),el('p',{textContent:text}),...(price?[el('b',{textContent:price})]:[])));
+const FITNESS=['Fitness','img/fitness.webp','Posilňovňa so strojmi a veľkými oknami','Silové stroje aj kardio zóna. Príď jednorazovo alebo na permanentku.'];
+// Pri výpadku databázy ukážeme karty bez ceny. Ceny nikdy nevymýšľame.
+const cardsWithoutPrice=()=>$('cards').replaceChildren(cardEl(...FITNESS),...Object.values(CARDS).map(c=>cardEl(...c)));
+
 // Podmienky balíčkov podľa Control Center (LF-SVC-037 až 039). web_services() ich nevracia.
 const PACKS=['LF-SVC-037','LF-SVC-038','LF-SVC-039'];
 const TODAY=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bratislava'}).format(new Date());
@@ -597,12 +612,9 @@ function render(list){
   list=list.map(s=>NAMES[s.code]?{...s,name:NAMES[s.code]}:s);
   const adult=s=>s.category==='Dospelí', discount=s=>s.category.startsWith('Študenti');
   const entry=s=>(adult(s)||discount(s))&&['vstup','mesiac'].includes(s.unit);
-  // Výrez fotiek na výšku v kartách
-  const POS={'img/osobny.webp':'65% 45%','img/plan.webp':'45% 24%'};
-  const card=(title,img,alt,text,price)=>el('article',{className:'card'},
-    el('img',{src:img,alt,style:'object-position:'+(POS[img]||'50% 50%')}),el('div',{},el('h3',{textContent:title}),el('p',{textContent:text}),el('b',{textContent:price})));
+  const card=cardEl;
   const entries=list.filter(s=>entry(s)&&adult(s));
-  if(entries.length)$('cards').append(card('Fitness','img/fitness.webp','Posilňovňa so strojmi a veľkými oknami','Silové stroje aj kardio zóna. Príď jednorazovo alebo na permanentku.','od '+eur(Math.min(...entries.map(s=>s.price_eur)))));
+  if(entries.length)$('cards').append(card(...FITNESS,'od '+eur(Math.min(...entries.map(s=>s.price_eur)))));
   for(const s of list)if(CARDS[s.code])$('cards').append(card(...CARDS[s.code],eur(s.price_eur)+(s.unit==='hodina'?' / hodina':'')));
 
   for(const [code,note] of [['LF-SVC-001','Na vyskúšanie.'],['LF-SVC-002','Na pravidelné cvičenie.'],['LF-SVC-005','']]){
@@ -752,6 +764,7 @@ async function load(){
   }catch(e){
     // Zámerne bez záložného cenníka, aby web nikdy neukázal neaktuálne ceny.
     $('plans').classList.add('failed');
+    if(!$('cards').children.length)cardsWithoutPrice();
     $('price-note').textContent='Cenník sa nepodarilo načítať. Aktuálne ceny ti povieme na +421 908 891 961.';
   }
 }
@@ -767,6 +780,8 @@ load().finally(()=>{
 });
 
 // Správa sa iba pripraví; odošle ju návštevníčka vo vlastnej aplikácii.
+// SMS má zmysel len na telefóne.
+const PHONE=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&innerWidth<900);
 document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{$('f-topic').value=a.dataset.topic;$('draft').hidden=true}));
 $('msg-form').addEventListener('input',()=>{$('draft').hidden=true});
 $('msg-form').addEventListener('submit',e=>{
@@ -775,11 +790,21 @@ $('msg-form').addEventListener('submit',e=>{
   const text='Dobrý deň, mám záujem o: '+$('f-topic').value+'.'+(name?' Moje meno je '+name+'.':'')+(time?' Vyhovovalo by mi: '+time+'.':'')+' Prosím o informácie a potvrdenie termínu. Ďakujem.';
   $('f-text').value=text;$('f-status').textContent='Správa je pripravená, ešte nie je odoslaná.';
   $('f-sms').href='sms:+421908891961'+(/iPad|iPhone|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(text);
+  $('f-sms').hidden=!PHONE;
   $('draft').hidden=false;
+  $('draft').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 });
-$('f-copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText($('f-text').value);$('f-status').textContent='Text je skopírovaný.'}
-  catch{$('f-text').select();$('f-status').textContent='Označ a skopíruj text ručne.'}
+// Messenger sa otvorí v novej záložke; text sa predtým skopíruje, lebo odkaz ho nevie predvyplniť.
+$('f-msgr').addEventListener('click',()=>{copyText().then(ok=>{$('f-status').textContent=ok?'Text je skopírovaný. V Messengeri ho vlož do správy.':'Text sa nepodarilo skopírovať. Označ ho a skopíruj ručne.'})});
+async function copyText(){
+  try{await navigator.clipboard.writeText($('f-text').value);return true}
+  catch{$('f-text').select();return false}
+}
+$('f-copy').onclick=async()=>{$('f-status').textContent=await copyText()?'Text je skopírovaný.':'Označ a skopíruj text ručne.'};
+
+$('map-show').onclick=()=>{
+  const f=el('iframe',{className:'map',title:'Mapa: Hrnčiarska 11, Humenné',src:'https://www.google.com/maps?q=Hrn%C4%8Diarska+11,+Humenn%C3%A9&output=embed'});
+  f.setAttribute('referrerpolicy','no-referrer');$('map').replaceWith(f);
 };
 
 const dlg=document.getElementById('lightbox'),big=dlg.querySelector('img'),pics=[...document.querySelectorAll('.gallery img')];
