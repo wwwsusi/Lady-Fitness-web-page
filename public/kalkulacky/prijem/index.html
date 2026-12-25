@@ -17,25 +17,27 @@ svg.chart{width:100%;height:auto;display:block}
 .miles b{display:block;color:var(--ink)}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .tile{border:2px solid transparent;border-radius:18px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
-.tile b{font-size:15px;font-weight:600}.tile strong{font-size:22px}.tile small{font-size:13px}
+.tile b{font-size:17px;font-weight:600}.tile strong{font-size:24px}.tile small{font-size:14px}
 .t-en{background:#fff;border-color:var(--line);color:var(--ink)}.t-p{background:var(--red-bg);color:var(--red)}.t-f{background:var(--amber-bg);color:var(--amber)}.t-c{background:var(--blue-bg);color:var(--blue)}.t-v{background:var(--green-bg);color:var(--green-d)}
 .days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .day{border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
-.day b{font-size:15px}.day strong{font-size:24px}
+.day b{font-size:17px}.day strong{font-size:24px}
 .low{background:var(--blue-bg);color:var(--blue)}.high{background:var(--amber-bg);color:var(--amber)}
 .two{display:flex;flex-wrap:wrap;gap:14px}.two>.panel{flex:1 1 300px}
 .meal{font-size:14px;line-height:1.35;margin:0 0 6px}
-.tip{font-size:13px;line-height:1.4;color:var(--green-d);background:var(--green-bg);border-radius:10px;padding:8px 10px;margin:6px 0 0}
+.tip{font-size:14px;line-height:1.4;color:var(--green-d);background:var(--green-bg);border-radius:10px;padding:8px 10px;margin:6px 0 0}
 .app{display:flex;gap:14px;align-items:center;font-size:14px;line-height:1.4;color:var(--muted)}
 .app img.qr{width:112px;height:112px;border:1px solid #E3E5DF;border-radius:8px;flex:none}
 .badges{width:240px;max-width:100%;height:auto;border-radius:8px;margin-top:10px}
 .bad{font-size:17px}
 @media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.miles{grid-template-columns:repeat(2,minmax(0,1fr))}.days{grid-template-columns:1fr}.col-in{flex-basis:100%}}
 </style>
+<link rel="stylesheet" href="../../fonts.css">
+<link rel="stylesheet" href="../../subpage.css">
 </head>
 <body>
+<header class="lfbar"><div class="lfbar-in"><a class="lfbar-logo" href="../../"><img src="../../img/logo.webp" alt="Lady Fitness — domov" width="305" height="360"></a><a class="lfbar-back" href="../">← Kalkulačky</a></div></header>
 <main>
- <div class="top"><a href="../../"><img src="../../logo.png" alt="Lady Fitness"></a><span class="crumbs"><a href="../">← Kalkulačky</a></span></div>
  <h1>Koľko by si mala denne prijať?</h1>
  <p class="lead">Odhad kalórií a makrozložiek, graf cesty k cieľovej váhe a míľniky. Nič z toho, čo zadáš, sa neukladá ani neodosiela.</p>
 
