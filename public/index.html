@@ -41,12 +41,12 @@ a{color:inherit}
 h1,h2,h3,.price{font-family:Oswald,"Arial Narrow",sans-serif;line-height:1.15}
 h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:600}
 h2{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:500;margin-bottom:12px}
-h3{font-size:1.35rem;font-weight:500}
+h3{font-size:1.5rem;font-weight:500}
 .wrap{width:min(1120px,100% - 32px);margin-inline:auto}
 section{padding:64px 0}
 .tint{background:var(--blush)}
 .lead{max-width:56ch;margin-bottom:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:1.17rem;text-decoration:none;border:2px solid var(--pink);background:var(--pink);color:#fff;cursor:pointer;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:1.25rem;text-decoration:none;border:2px solid var(--pink);background:var(--pink);color:#fff;cursor:pointer;font-family:inherit}
 .btn.ghost{background:#fff;color:var(--navy);border-color:#fff}
 .btn.line{background:transparent;color:var(--navy);border-color:var(--navy)}
 
@@ -56,17 +56,17 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-
 footer img{height:96px;width:auto}
 nav ul{display:flex;gap:26px;list-style:none;font-weight:500}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;padding:0}
-nav a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:6px}
+nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pass{min-height:42px;font-size:.95rem;padding:0 18px}
-#menu{display:none;background:none;border:1.5px solid var(--navy);border-radius:999px;min-height:42px;padding:0 16px;font:700 .95rem Inter,sans-serif;color:var(--navy);cursor:pointer}
+.pass{min-height:42px;font-size:1.0625rem;padding:0 18px}
+#menu{display:none;background:none;border:1.5px solid var(--navy);border-radius:999px;min-height:42px;padding:0 16px;font:700 1.0625rem Inter,sans-serif;color:var(--navy);cursor:pointer}
 
 .hero{position:relative;min-height:min(78vh,680px);display:flex;align-items:flex-end;padding:0;color:#fff;isolation:isolate}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(15,29,48,.94) 10%,rgba(15,29,48,.65) 48%,rgba(15,29,48,.12))}
 .hero .wrap{padding:120px 0 48px}
-.hero h1 span{display:block;color:#ff8fb4}
-.hero p{max-width:46ch;margin:16px 0 28px;font-size:1.1rem}
+.hero h1 span{display:block}
+.hero p{max-width:46ch;margin:16px 0 28px;font-size:1.25rem}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 
 .hero>img{object-position:50% 25%}
@@ -81,7 +81,7 @@ nav a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-dec
 }
 .info{background:var(--navy);color:#fff;padding:22px 0}
 .info ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.info small{display:block;color:#ffb3cc;font-weight:500;font-size:.85rem}
+.info small{display:block;color:rgba(255,255,255,.78);font-weight:500;font-size:.875rem}
 .info li{font-weight:500;line-height:1.4}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
@@ -89,46 +89,46 @@ nav a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-dec
 .card img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
 
 .card div{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card p{font-size:.97rem}
+.card p{font-size:1.0625rem}
 .card b{margin-top:auto;padding-top:6px}
 .soon{margin-top:20px;border:1.5px dashed var(--pink);border-radius:var(--r);padding:20px}
 
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .plan{background:#fff;border-radius:var(--r);padding:26px;border:2px solid transparent}
 .plan.hi{border-color:var(--pink)}
-.tag{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:700;margin-bottom:8px}
-.price{font-size:3.4rem;font-weight:600;margin:8px 0 2px}
+.tag{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:2px 12px;font-size:.875rem;font-weight:700;margin-bottom:8px}
+.price{font-size:3rem;font-weight:600;margin:8px 0 2px}
 details{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-top:14px}
 summary{cursor:pointer;padding:18px 22px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--pink);font-size:1.5rem;line-height:1}
+summary::after{content:"+";color:var(--navy);font-size:1.5rem;line-height:1}
 details[open]>summary::after{content:"–"}
 details>.in{padding:0 22px 20px}
 .tables{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 40px;align-items:start}
 table{width:100%;border-collapse:collapse;margin-bottom:12px}
-caption{text-align:left;font:500 1.2rem Oswald,sans-serif;padding:8px 0}
+caption{text-align:left;font:500 1.25rem Oswald,sans-serif;padding:8px 0}
 td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td+td{text-align:right;white-space:nowrap;padding-left:12px;font-weight:700}
-td small{display:block;font-weight:400;font-size:.85rem;opacity:.75}
+td small{display:block;font-weight:400;font-size:.875rem;opacity:.75}
 
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.gallery button{border:0;padding:0;background:var(--blush);border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:1}
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;overscroll-behavior-x:contain}
+.gallery button{flex:0 0 min(78%,360px);scroll-snap-align:start;border:0;padding:0;background:var(--blush);border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/2}
 .gallery img{width:100%;height:100%;object-fit:cover}
 dialog{border:0;padding:0;background:transparent;margin:auto;max-width:min(94vw,900px);max-height:94vh;overflow:visible}
 dialog::backdrop{background:rgba(15,29,48,.93)}
 dialog img{max-height:76vh;border-radius:12px;margin-inline:auto}
 .lb{display:flex;justify-content:center;gap:10px;margin-top:14px}
-.lb button{min-width:54px;min-height:48px;border-radius:999px;border:0;background:#fff;color:var(--navy);font:700 1rem Inter,sans-serif;cursor:pointer;padding:0 18px}
+.lb button{min-width:54px;min-height:48px;border-radius:999px;border:0;background:#fff;color:var(--navy);font:700 1.0625rem Inter,sans-serif;cursor:pointer;padding:0 18px}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;background:#fff;border-radius:var(--r);padding:24px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pink);color:#fff;font:600 1.4rem Oswald,sans-serif;margin-bottom:14px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font:600 1.5rem Oswald,sans-serif;margin-bottom:14px}
 
 .about{display:grid;grid-template-columns:2fr 3fr;gap:48px;align-items:center}
 .about>img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;width:100%;height:auto}
 .quotes{display:grid;gap:12px;margin-top:24px}
-blockquote{border-left:4px solid var(--pink);background:var(--blush);padding:14px 18px;border-radius:0 12px 12px 0}
-.note{font-size:.88rem;opacity:.75;margin-top:12px}
+blockquote{border-left:4px solid var(--navy);background:var(--blush);padding:14px 18px;border-radius:0 12px 12px 0}
+.note{font-size:.875rem;opacity:.75;margin-top:12px}
 .brief{background:var(--navy);color:#fff;border-radius:var(--r);padding:22px;margin-bottom:24px}
 .brief h3{font-size:1.5rem;margin-bottom:8px}
 .brief ul{padding-left:20px;display:grid;gap:6px}
@@ -138,12 +138,13 @@ blockquote{border-left:4px solid var(--pink);background:var(--blush);padding:14p
 .contact{background:var(--navy);color:#fff}
 .contact .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .contact dl div{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18)}
-.contact dt{font-size:.85rem;color:#ffb3cc}
-.contact dd{font-size:1.15rem;font-weight:500}
+.contact dt{font-size:.875rem;color:rgba(255,255,255,.78)}
+.contact dd{font-size:1.25rem;font-weight:500}
 .map{border:0;width:100%;min-height:340px;height:100%;border-radius:var(--r);background:#fff}
-div.map{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:24px;border:1px solid var(--line);background:var(--blush)}
+div.map{color:var(--navy);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:24px;border:1px solid var(--line);background:var(--blush)}
 div.map small{opacity:.75}
-footer{padding:28px 0;font-size:.9rem}
+small{font-size:.875rem}
+footer{padding:28px 0;font-size:.875rem}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 
@@ -154,10 +155,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pair .ph,.pair img{display:grid;place-items:center;width:100%;aspect-ratio:3/5;object-fit:cover;border-radius:12px;background:var(--blush);border:1.5px dashed var(--pink);font-weight:700}
 .pair img{border:0}
-.pair figcaption{text-align:center;font:500 1.15rem Oswald,sans-serif;padding-top:6px}
+.pair figcaption{text-align:center;font:500 1.25rem Oswald,sans-serif;padding-top:6px}
 .result{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:28px;padding:22px 24px;background:var(--blush);border-radius:var(--r)}
-.result .big{font:600 3.2rem/1 Oswald,sans-serif}
-.result .big span{font-size:1.35rem;font-weight:500}
+.result .big{font:600 3rem/1 Oswald,sans-serif}
+.result .big span{font-size:1.5rem;font-weight:500}
 .result ul{padding-left:20px}
 
 .skip{position:absolute;left:16px;top:-80px;z-index:40;background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700}
@@ -167,8 +168,16 @@ main:focus{outline:none}
 .pass,#menu{min-height:44px;white-space:nowrap}
 .info a,.contact dd a,.narrow p a,details .in a{display:inline-flex;align-items:center;min-height:44px}
 
+@media (max-width:900px){.contact .dup{display:none}}
 @media (max-width:560px){
-  section{padding:40px 0}
+  section{padding:32px 0}
+  h2{margin-bottom:8px}
+  .steps li{padding:10px 14px;align-items:center}
+  .steps li p{grid-column:2}
+  .map{min-height:220px}
+  .contact .cols{gap:20px}
+  .contact dl div{padding:8px 0}
+  .info{padding:14px 0}
   .hero{padding:0}
   .lead{margin-bottom:20px}
   .cards{gap:12px}
@@ -178,13 +187,13 @@ main:focus{outline:none}
   .plans{gap:10px}
   .plan{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:16px 18px}
   .plan .tag{grid-column:1/-1;justify-self:start}
-  .plan .price{grid-column:2;grid-row:span 2;font-size:2.2rem;margin:0}
-  .plan p{grid-column:1;font-size:.92rem}
+  .plan .price{grid-column:2;grid-row:span 2;font-size:1.5rem;margin:0}
+  .plan p{grid-column:1;font-size:.875rem}
   .steps{gap:10px}
   .steps li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:16px}
   .steps li::before{grid-row:span 2;margin:0}
   .about{gap:24px}
-  .about>img{aspect-ratio:1;object-position:50% 20%}
+  .about>img{aspect-ratio:16/10;object-position:50% 20%}
 }
 @media (max-width:360px){
   .pass .long{display:none}
@@ -200,9 +209,9 @@ main:focus{outline:none}
   .hero>img{left:auto;right:0;width:42%;object-position:50% 38%}
   .hero::after{background:linear-gradient(to right,var(--navy) 58%,rgba(15,29,48,0) 76%)}
   .hero .wrap{padding:20px 0 16px}
-  .hero h1{font-size:2.1rem}
+  .hero h1{font-size:3rem}
   .hero h1 span{display:inline}
-  .hero p{max-width:54%;margin:6px 0 12px;font-size:.95rem;line-height:1.45}
+  .hero p{max-width:54%;margin:6px 0 12px;font-size:1.0625rem;line-height:1.45}
   .hero .btn{min-height:44px}
   .dock{padding-block:6px}
   .dock a{min-height:44px}
@@ -211,47 +220,39 @@ main:focus{outline:none}
 
 @media (max-width:900px) and (min-height:501px){
   .hero{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;background:var(--navy);overflow:hidden}
-  .hero>img{position:static;z-index:0;flex:none;height:clamp(210px,calc(100svh - 440px),620px);object-position:50% 38%}
+  .hero>img{position:static;z-index:0;flex:none;height:clamp(210px,calc(100svh - 520px),620px);object-position:50% 38%}
   .hero::after{display:none}
   .hero .wrap{position:relative;z-index:1;width:100%;margin:-72px 0 0;padding:44px 16px 28px;background:linear-gradient(to bottom,rgba(15,29,48,0),var(--navy) 72px)}
 }
 
-@media (max-width:900px){
-  .gallery button:first-child{grid-column:1/-1;aspect-ratio:3/2}
-}
 
 #plans:empty{min-height:216px}
 #plans.failed.failed:empty{min-height:0}
 @media (max-width:900px){#plans:empty{min-height:560px}}
 @media (max-width:560px){#plans:empty{min-height:306px}}
 
-.terms{display:block;font-size:.85rem;font-weight:400;opacity:.75}
+.terms{display:block;font-size:.875rem;font-weight:400;opacity:.75}
 .extra h3{margin-bottom:8px}
 .extra .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .extra img{border-radius:12px;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .extra img.product{aspect-ratio:1;object-fit:contain}
 .extra a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.extra .cards{align-items:start}
+.extra .cards{align-items:stretch}
+#doplnky{background:none;border-style:dashed}
+@media (max-width:900px){
+  .extra .cards{grid-template-columns:1fr;gap:10px}
+  .extra .box{padding:14px 16px;gap:6px}
+  .extra .box ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;list-style:none;padding:0!important;font-size:.875rem}
+  #doplnky img{display:none}
+  #doplnky p{font-size:.875rem}
+}
 .form{display:grid;gap:14px;margin-top:8px}
 .form label{display:grid;gap:6px;font-weight:700}
-.form input,.form select,.form textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--navy);border-radius:12px;font:400 1rem Inter,sans-serif;color:var(--navy);background:#fff}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--navy);border-radius:12px;font:400 1.0625rem Inter,sans-serif;color:var(--navy);background:#fff}
 .form .btn,#draft .btn{justify-self:start}
 #draft{display:grid;gap:12px;margin-top:16px}
 
-/* Textové efekty: farebný prechod v hlavnom nadpise a podčiarknutie nadpisov sekcií */
-.hero h1 span{background:linear-gradient(100deg,#ff5c93,#ff8fb4 40%,#ffd9e6);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
-main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;border-radius:4px;background:var(--pink)}
-@media (prefers-reduced-motion:no-preference){
-  main h2::after{transition:width .7s ease .35s}
-  main h2.reveal:not(.in-view)::after{width:0}
-}
 @media (orientation:landscape) and (max-height:500px){.hero h1 span{display:inline}}
-
-/* Rýchle skoky na sekcie (na telefóne a tablete; na počítači stačí horné menu) */
-.jump{display:none}
-.jump ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:16px 0}
-.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--navy);border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem}
-@media (max-width:900px){.jump{display:block;border-bottom:1px solid var(--line)}}
 
 /* Nájdi svoj balíček */
 .find-link{margin-top:22px}
@@ -259,27 +260,31 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
 #vyber{padding-top:0}
 .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .pack{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
-.pack .price{font-size:2rem;color:var(--pink)}
+.pack .price{font-size:3rem}
 .pack ul{padding-left:20px;display:grid;gap:6px}
 .pack .btn{margin-top:auto;align-self:flex-start}
 .pack .who{font-weight:700}
 .start-offer{margin-top:28px;background:#fff;border:1.5px solid var(--pink);border-radius:var(--r);padding:20px}
 .start-offer h3{margin-bottom:6px}
 #price-note:empty{display:none}
-@media (max-width:900px){.packs{grid-template-columns:1fr}}
+.pack .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pack details{border:0;margin:0;background:none}
+.pack summary{padding:8px 0;min-height:44px;align-items:center}
+.pack details>.in{padding:0 0 8px}
+@media (max-width:900px){.packs{grid-template-columns:1fr;gap:12px}.pack{padding:16px 18px;gap:4px}.pack .price{font-size:1.5rem}}
 .finder{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;background:var(--navy);border-radius:var(--r);padding:24px;color:#fff}
 .finder fieldset{border:0;min-width:0}
 .finder fieldset+fieldset,.finder .disc{margin-top:20px}
-.finder legend{font:500 1.35rem Oswald,sans-serif;margin-bottom:10px}
+.finder legend{font:500 1.5rem Oswald,sans-serif;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:500 1rem Inter,sans-serif;cursor:pointer}
+.chip{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:500 1.0625rem Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--navy);font-weight:700}
 .chip[aria-pressed=true]::before{content:"✓ "}
 .disc{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
 .disc input{width:22px;height:22px;flex:none;accent-color:var(--pink)}
 .res{background:#fff;color:var(--navy);border-radius:var(--r);padding:24px}
 .res .price{font-size:3rem;margin:6px 0}
-.res .price small{font:500 1rem Inter,sans-serif;margin-left:8px}
+.res .price small{font:500 1.0625rem Inter,sans-serif;margin-left:8px}
 .res ul{padding-left:20px;margin:8px 0 18px}
 .res .cta{align-items:center}
 .res .more{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
@@ -330,18 +335,16 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
   .plans,.steps,.about,.contact .cols,.tables{grid-template-columns:1fr}
   .about>img{max-width:420px}
   .pairs{grid-template-columns:1fr}
-  .gallery{grid-template-columns:1fr 1fr}
   .dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
-  .dock a{display:grid;place-items:center;min-width:0;overflow:hidden;overflow-wrap:anywhere;text-align:center;min-height:48px;border-radius:999px;text-decoration:none;font-weight:700;font-size:min(.95rem,18px);border:1.5px solid var(--navy)}
-  .dock a:first-child{background:var(--pink);border-color:var(--pink);color:#fff;font-size:min(1.17rem,20px)}
+  .dock a{display:grid;place-items:center;min-width:0;overflow:hidden;overflow-wrap:anywhere;text-align:center;min-height:48px;border-radius:999px;text-decoration:none;font-weight:700;font-size:1.0625rem;border:1.5px solid var(--navy)}
+  .dock a:first-child{background:var(--pink);border-color:var(--pink);color:#fff;font-size:1.25rem}
   body{padding-bottom:74px}
 }
 @media (max-width:560px){
   .cards{grid-template-columns:1fr}
-  section{padding:48px 0}
   .hero{min-height:82vh}
   .logo img{height:56px}
-  .pass{padding:0 12px;font-size:.85rem}
+  .pass{padding:0 12px;font-size:.875rem}
   #menu{padding:0 12px}
 }
 </style>
@@ -354,10 +357,13 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
     <a class="logo" href="#domov"><img src="img/logo.webp" alt="Lady Fitness — domov" width="305" height="360"></a>
     <nav id="nav" aria-label="Hlavná navigácia">
       <ul>
+        <li><a href="#prva">Prvá návšteva</a></li>
         <li><a href="#sluzby">Služby</a></li>
+        <li data-packs hidden><a href="#balicky">Balíčky</a></li>
         <li><a href="#cennik">Cenník</a></li>
-        <li><a href="#galeria">Galéria</a></li>
+        <li><a href="#galeria">Fotky</a></li>
         <li><a href="#o-nas">O nás</a></li>
+        <li><a href="#napis">Napíš nám</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
     </nav>
@@ -390,19 +396,23 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
   </ul>
 </div>
 
-<div class="jump" role="navigation" aria-label="Skoky na sekcie">
-  <ul class="wrap">
-    <li><a href="#cennik">Cenník</a></li>
-    <li data-packs hidden><a href="#balicky">Balíčky</a></li>
-    <li data-finder hidden><a href="#vyber">Čo je pre mňa?</a></li>
-    <li><a href="#galeria">Fotky</a></li>
-    <li><a href="#prva">Prvá návšteva</a></li>
-    <li><a href="#o-nas">O nás</a></li>
-    <li><a href="#viac">Zumba a seminár</a></li>
-    <li><a href="#napis">Napíš nám</a></li>
-    <li><a href="#kontakt">Kontakt</a></li>
-  </ul>
-</div>
+
+<section id="prva" class="tint">
+  <div class="wrap">
+    <h2>Prvá návšteva v 3 krokoch</h2>
+    <p class="lead">Nemusíš byť vo forme, aby si mohla začať.</p>
+    <ol class="steps">
+      <li><h3>Ozvi sa</h3><p>Zavolaj alebo napíš, s čím chceš začať.</p></li>
+      <li><h3>Dohodneme sa</h3><p>Prejdeme možnosti, termín a cenu.</p></li>
+      <li><h3>Príď cvičiť</h3><p>Zober si pohodlné oblečenie, čistú športovú obuv, uterák a vodu. Máme šatňu aj sprchy.</p></li>
+    </ol>
+    <div class="start-offer">
+      <h3>Najlepší začiatok: Lady Fitness START</h3>
+      <p>Asi 60 minút so zaškolenou osobou: meranie tela, zoznámenie s fitkom, ukážka strojov a pripravený tréningový plán. <b id="start-price"></b></p>
+    </div>
+    <p style="margin-top:28px"><a class="btn" href="tel:+421908891961">Zavolať a dohodnúť</a></p>
+  </div>
+</section>
 
 <section id="sluzby">
   <div class="wrap">
@@ -449,34 +459,14 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
   <div class="wrap">
     <h2>Pozri sa k nám</h2>
     <p class="lead">Ťukni na fotku a zväčši si ju.</p>
-    <div class="gallery">
+    <div class="gallery" tabindex="0" role="region" aria-label="Fotky fitka, posúvaj do strán">
       <button><img loading="lazy" width="1600" height="1066" src="img/g-kladky.webp" srcset="img/g-kladky-600.webp 600w, img/g-kladky.webp 1600w" sizes="(max-width:900px) 100vw, 370px" alt="Kladkové stroje v silovej zóne"></button>
       <button><img loading="lazy" width="1600" height="1066" src="img/g-kardio.webp" srcset="img/g-kardio-600.webp 600w, img/g-kardio.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Kardio zóna s trenažérmi"></button>
-      <button><img loading="lazy" width="1600" height="1066" src="img/g-nohy.webp" srcset="img/g-nohy-600.webp 600w, img/g-nohy.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Stroje na tréning nôh pri maľbe"></button>
       <button><img loading="lazy" width="1600" height="1066" src="img/g-sila.webp" srcset="img/g-sila-600.webp 600w, img/g-sila.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Lavička, jednoručky a kettlebelly"></button>
       <button><img loading="lazy" width="1066" height="1600" src="img/g-sala.webp" srcset="img/g-sala-600.webp 600w, img/g-sala.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Voľná sála na cvičenie so zrkadlom"></button>
-      <button><img loading="lazy" width="1600" height="1066" src="img/g-kettlebell.webp" srcset="img/g-kettlebell-600.webp 600w, img/g-kettlebell.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Farebné kettlebelly"></button>
       <button><img loading="lazy" width="1600" height="1066" src="img/g-recepcia.webp" srcset="img/g-recepcia-600.webp 600w, img/g-recepcia.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Recepcia Lady Fitness"></button>
       <button><img loading="lazy" width="1600" height="1066" src="img/g-satna.webp" srcset="img/g-satna-600.webp 600w, img/g-satna.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Šatňa so skrinkami"></button>
-      <button><img loading="lazy" width="1066" height="1600" src="img/g-zrkadlo.webp" srcset="img/g-zrkadlo-600.webp 600w, img/g-zrkadlo.webp 1600w" sizes="(max-width:900px) 50vw, 370px" alt="Trénerka pri zrkadle" style="object-position:50% 35%"></button>
     </div>
-  </div>
-</section>
-
-<section id="prva" class="tint">
-  <div class="wrap">
-    <h2>Prvá návšteva v 3 krokoch</h2>
-    <p class="lead">Nemusíš byť vo forme, aby si mohla začať.</p>
-    <ol class="steps">
-      <li><h3>Ozvi sa</h3><p>Zavolaj alebo napíš, s čím chceš začať.</p></li>
-      <li><h3>Dohodneme sa</h3><p>Prejdeme možnosti, termín a cenu.</p></li>
-      <li><h3>Príď cvičiť</h3><p>Zober si pohodlné oblečenie, čistú športovú obuv, uterák a vodu. Máme šatňu aj sprchy.</p></li>
-    </ol>
-    <div class="start-offer">
-      <h3>Najlepší začiatok: Lady Fitness START</h3>
-      <p>Asi 60 minút so zaškolenou osobou: meranie tela, zoznámenie s fitkom, ukážka strojov a pripravený tréningový plán. <b id="start-price"></b></p>
-    </div>
-    <p style="margin-top:28px"><a class="btn" href="tel:+421908891961">Zavolať a dohodnúť</a></p>
   </div>
 </section>
 
@@ -562,10 +552,10 @@ main h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;bo
     <div>
       <h2>Príď za nami</h2>
       <dl>
-        <div><dt>Adresa</dt><dd>Hrnčiarska 11, Humenné (na poschodí)</dd></div>
-        <div><dt>Pondelok – piatok</dt><dd>6:00 – 19:30</dd></div>
-        <div><dt>Sobota – nedeľa</dt><dd>8:00 – 16:30</dd></div>
-        <div><dt>Telefón</dt><dd><a href="tel:+421908891961">+421 908 891 961</a></dd></div>
+        <div class="dup"><dt>Adresa</dt><dd>Hrnčiarska 11, Humenné (na poschodí)</dd></div>
+        <div class="dup"><dt>Pondelok – piatok</dt><dd>6:00 – 19:30</dd></div>
+        <div class="dup"><dt>Sobota – nedeľa</dt><dd>8:00 – 16:30</dd></div>
+        <div class="dup"><dt>Telefón</dt><dd><a href="tel:+421908891961">+421 908 891 961</a></dd></div>
         <div><dt>Sviatky</dt><dd>Cez sviatky si hodiny over telefonicky.</dd></div>
         <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100057866011115" target="_blank" rel="noopener">Lady Fitness — oznamy a správy</a></dd></div>
       </dl>
@@ -642,8 +632,8 @@ function render(list){
   const start=list.find(x=>x.code==='LF-SVC-036');if(start)$('start-price').textContent='Cena '+eur(start.price_eur)+'.';
   // Balíčky: vlastná sekcia
   const packList=list.filter(x=>PACKS.includes(x.code));
-  $('packs').replaceChildren(...packList.map(x=>el('article',{className:'pack'},el('h3',{textContent:x.name}),el('div',{className:'price',textContent:eur(x.price_eur)}),
-    el('p',{className:'who',textContent:PACK_WHO[x.code]}),el('ul',{},...FACTS[x.code].map(t=>el('li',{textContent:t}))),
+  $('packs').replaceChildren(...packList.map(x=>el('article',{className:'pack'},el('div',{className:'top'},el('h3',{textContent:x.name}),el('div',{className:'price',textContent:eur(x.price_eur)})),
+    el('p',{className:'who',textContent:PACK_WHO[x.code]}),el('details',{open:matchMedia('(min-width:901px)').matches},el('summary',{textContent:'Čo je v balíčku'}),el('div',{className:'in'},el('ul',{},...FACTS[x.code].map(t=>el('li',{textContent:t}))))),
     el('p',{className:'note',textContent:packTerms(x)}),el('a',{className:'btn',href:'tel:+421908891961',textContent:'Zavolať a dohodnúť'}))));
   document.querySelectorAll('[data-packs]').forEach(n=>n.hidden=!packList.length);
 
