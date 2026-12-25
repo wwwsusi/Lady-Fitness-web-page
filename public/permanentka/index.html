@@ -15,7 +15,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 main{max-width:640px;margin:0 auto;padding:20px 16px 56px}
 .brand{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
-.brand img{height:56px;width:auto}
+.brand img{height:56px;width:auto;display:block}
+.brand .back{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 h1{font-size:clamp(28px,6vw,38px);line-height:1.15;margin:0 0 8px}
 .lead{color:var(--muted);margin:0 0 22px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
@@ -47,7 +48,7 @@ a{color:var(--purple)}
 </head>
 <body>
 <main>
- <div class="brand"><img src="../logo.png" alt="Lady Fitness"></div>
+ <div class="brand"><a href="../" aria-label="Lady Fitness, späť na web"><img src="../logo.png" alt="Lady Fitness"></a><a class="back" href="../">← Späť na web</a></div>
  <h1>Skontroluj si permanentku</h1>
  <p class="lead">Zadaj 8-miestne číslo z tvojej karty Lady Fitness alebo naskenuj QR kód kamerou.</p>
  <section class="panel" aria-labelledby="lbl">
