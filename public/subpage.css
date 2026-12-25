@@ -1,0 +1,24 @@
+/* Spoločný vzhľad podstránok (permanentka, kalkulačky): rovnaké farby, písma a hlavička ako hlavná stránka. */
+:root{--ink:#0F1D30;--bg:#fff;--card:#fff;--line:#e3c9d4;--muted:#46536a;--soft:#FDF1F5;--green:#0F1D30;--green-d:#0F1D30;--green-bg:#FDF1F5;--lime:#ED0D5B;--purple:#0F1D30;--pink:#ED0D5B}
+body{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:var(--bg)}
+h1,h2,h3,.hello{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500}
+h1{font-size:clamp(2.6rem,9vw,3rem)}
+.lead,.note{color:var(--muted)}
+:focus-visible{outline:3px solid var(--pink)!important;outline-offset:3px}
+select,input[type=number],input{border-color:var(--ink)!important;border-width:1.5px}
+.panel,.pass,.hub a.card{border:1px solid #f0dbe3}
+.hub .tag,.hub .go,.kicker,.q .k{letter-spacing:0}
+/* hlavička ako na hlavnej stránke */
+.lfbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid #f0dbe3}
+.lfbar-in{width:min(1120px,100% - 32px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.lfbar-logo{display:inline-flex;align-items:center;min-height:44px}
+.lfbar-logo img{height:60px;width:auto}
+.lfbar-back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;font:700 1.0625rem Inter,sans-serif;text-decoration:none;color:var(--ink)}
+main{padding-top:24px}
+@media (max-width:360px){
+  .lfbar-logo img{height:44px}
+  .lfbar-back{padding:0 10px;font-size:.875rem;text-align:center}
+  .hub{grid-template-columns:minmax(0,1fr)}
+  main button,main .btn{min-width:0;flex:1 1 100%}
+  *{overflow-wrap:anywhere}
+}

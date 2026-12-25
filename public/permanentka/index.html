@@ -24,8 +24,8 @@ label{display:block;font-weight:600;margin-bottom:8px}
 input{width:100%;font:600 34px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;text-align:center;padding:14px 10px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
 input:focus{outline:3px solid var(--purple);outline-offset:2px;border-color:var(--purple)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
-button{font-family:inherit;font-weight:700;font-size:19px;line-height:1.2;min-height:54px;padding:12px 22px;border-radius:14px;border:2px solid var(--ink);background:var(--lime);color:var(--ink);cursor:pointer;flex:1 1 200px}
-button.secondary{background:#fff}
+button{font-family:inherit;font-weight:700;font-size:20px;line-height:1.2;min-height:54px;padding:12px 22px;border-radius:999px;border:2px solid var(--pink);background:var(--pink);color:#fff;cursor:pointer;flex:1 1 200px}
+button.secondary{background:#fff;color:var(--ink);border-color:var(--ink)}
 button:disabled{opacity:.55;cursor:wait}
 button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
 .msg{margin:16px 0 0;padding:14px 16px;border-radius:14px;font-weight:600}
@@ -34,21 +34,23 @@ button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
 video{display:block;width:100%;max-height:60vh;margin-top:14px;border-radius:14px;background:#000;object-fit:cover}
 .hello{font-size:clamp(26px,5.5vw,34px);font-weight:800;margin:24px 0 12px}
 .pass{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 14px}
-.pass h2{font-size:22px;line-height:1.25;margin:0 0 10px}
+.pass h2{font-size:24px;line-height:1.25;margin:0 0 10px}
 .badge{display:inline-block;font-weight:800;font-size:20px;padding:6px 16px;border-radius:999px;margin-bottom:12px}
 .badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.warn{background:var(--warn-bg);color:var(--warn)}.badge.bad{background:var(--bad-bg);color:var(--bad)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 20px;margin:0}
 .facts div{display:flex;flex-direction:column}
-.facts dt{color:var(--muted);font-size:16px}
-.facts dd{margin:0;font-weight:800;font-size:26px;line-height:1.25}
-.note{color:var(--muted);font-size:15px;margin:22px 0 0}
+.facts dt{color:var(--muted);font-size:17px}
+.facts dd{margin:0;font-weight:800;font-size:24px;line-height:1.25}
+.note{color:var(--muted);font-size:17px;margin:22px 0 0}
 a{color:var(--purple)}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../subpage.css">
 </head>
 <body>
+<header class="lfbar"><div class="lfbar-in"><a class="lfbar-logo" href="../"><img src="../img/logo.webp" alt="Lady Fitness — domov" width="305" height="360"></a><a class="lfbar-back" href="../">← Späť na web</a></div></header>
 <main>
- <div class="brand"><a href="../" aria-label="Lady Fitness, späť na web"><img src="../logo.png" alt="Lady Fitness"></a><a class="back" href="../">← Späť na web</a></div>
  <h1>Skontroluj si permanentku</h1>
  <p class="lead">Zadaj 8-miestne číslo z tvojej karty Lady Fitness alebo naskenuj QR kód kamerou.</p>
  <section class="panel" aria-labelledby="lbl">
