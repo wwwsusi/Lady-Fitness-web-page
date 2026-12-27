@@ -29,6 +29,8 @@
 @font-face{font-family:Oswald;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Oswald;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/oswald-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Oswald;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/oswald-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/great-vibes-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/great-vibes-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 [hidden]{display:none!important}
 :root{--pink:#ED0D5B;--navy:#0F1D30;--blush:#FDF1F5;--white:#fff;--line:#f0dbe3;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -129,6 +131,21 @@ dialog img{max-height:76vh;border-radius:12px;margin-inline:auto}
 .quotes{display:grid;gap:12px;margin-top:24px}
 blockquote{border-left:4px solid var(--navy);background:var(--blush);padding:14px 18px;border-radius:0 12px 12px 0}
 .note{font-size:.875rem;opacity:.75;margin-top:12px}
+/* Great Vibes má len jednu hrúbku, tučný rez dopočíta prehliadač */
+.motto{padding-block:44px;text-align:center;color:var(--pink);font:700 clamp(2rem,4.6vw,3.25rem)/1.3 'Great Vibes',cursive;text-wrap:balance}
+.certs{margin-top:48px}
+.certs summary{align-items:center}
+.certs ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;list-style:none;margin-top:20px}
+.certs button{display:block;width:100%;aspect-ratio:4/3;border:0;padding:12px;background:var(--blush);border-radius:12px;cursor:zoom-in;margin-bottom:10px}
+.certs img{width:100%;height:100%;object-fit:contain}
+.certs strong,.certs span{display:block;line-height:1.35}
+.certs span{font-size:.9375rem;margin-top:2px}
+@media (max-width:900px){
+  .certs{margin-top:32px}
+  .certs ul{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px;overscroll-behavior-x:contain}
+  .certs li{flex:0 0 min(70%,260px);scroll-snap-align:start}
+  .motto{padding-block:32px}
+}
 .brief{background:var(--navy);color:#fff;border-radius:var(--r);padding:22px;margin-bottom:24px}
 .brief h3{font-size:1.5rem;margin-bottom:8px}
 .brief ul{padding-left:20px;display:grid;gap:6px}
@@ -406,6 +423,7 @@ main:focus{outline:none}
   </ul>
 </div>
 
+<p class="motto wrap">…krok po kroku bližšie k&nbsp;žene, ktorou chceš byť…</p>
 
 <section id="prva" class="tint">
   <div class="wrap">
@@ -492,6 +510,21 @@ main:focus{outline:none}
       </div>
       <p class="note">Z verejných odporúčaní klientok na Facebooku.</p>
     </div>
+  </div>
+  <div class="wrap certs">
+    <details><summary><h3>Certifikáty a osvedčenia (8)</h3></summary><div class="in">
+    <p>Ťukni na certifikát a zväčši si ho.</p>
+    <ul tabindex="0" aria-label="Certifikáty Ivany Senkovej">
+      <li><button><img loading="lazy" width="986" height="1400" src="img/c-instruktor-2020.webp" srcset="img/c-instruktor-2020-560.webp 394w, img/c-instruktor-2020.webp 986w" sizes="260px" alt="Certifikát: Inštruktor Bodybuilding a Fitness, FitnessŠkola, 2020"></button><strong>Inštruktor Bodybuilding a Fitness</strong><span>FitnessŠkola, 2020</span></li>
+      <li><button><img loading="lazy" width="995" height="1400" src="img/c-trener-2019.webp" srcset="img/c-trener-2019-560.webp 398w, img/c-trener-2019.webp 995w" sizes="260px" alt="Certifikát: Tréner fitnes, I. kvalifikačný stupeň, INFORM, 2019"></button><strong>Tréner fitnes, I. kvalifikačný stupeň</strong><span>INFORM, 2019</span></li>
+      <li><button><img loading="lazy" width="972" height="1400" src="img/c-trener-2011.webp" srcset="img/c-trener-2011-560.webp 389w, img/c-trener-2011.webp 972w" sizes="260px" alt="Certifikát: Tréner vo fitnes a kulturistike, I. kvalifikačný stupeň, INFORM, 2011"></button><strong>Tréner vo fitnes a kulturistike, I. kvalifikačný stupeň</strong><span>INFORM, 2011</span></li>
+      <li><button><img loading="lazy" width="1400" height="954" src="img/c-diagnostika-2020.webp" srcset="img/c-diagnostika-2020-560.webp 560w, img/c-diagnostika-2020.webp 1400w" sizes="260px" alt="Certifikát: Vstupná diagnostika pohybového aparátu, Fyziogym, 2020"></button><strong>Vstupná diagnostika pohybového aparátu</strong><span>Fyziogym, 2020</span></li>
+      <li><button><img loading="lazy" width="1400" height="1015" src="img/c-strong-2017.webp" srcset="img/c-strong-2017-560.webp 560w, img/c-strong-2017.webp 1400w" sizes="260px" alt="Certifikát: STRONG by Zumba, Zumba Fitness, 2017"></button><strong>STRONG by Zumba</strong><span>Zumba Fitness, 2017</span></li>
+      <li><button><img loading="lazy" width="1400" height="989" src="img/c-zumbatomic-2012.webp" srcset="img/c-zumbatomic-2012-560.webp 560w, img/c-zumbatomic-2012.webp 1400w" sizes="260px" alt="Certifikát: Zumbatomic, Zumba Fitness, 2012"></button><strong>Zumbatomic</strong><span>Zumba Fitness, 2012</span></li>
+      <li><button><img loading="lazy" width="1400" height="981" src="img/c-zumba2-2011.webp" srcset="img/c-zumba2-2011-560.webp 560w, img/c-zumba2-2011.webp 1400w" sizes="260px" alt="Certifikát: Zumba Basic Steps 2, Zumba Fitness, 2011"></button><strong>Zumba Basic Steps 2</strong><span>Zumba Fitness, 2011</span></li>
+      <li><button><img loading="lazy" width="1400" height="972" src="img/c-zumba1-2010.webp" srcset="img/c-zumba1-2010-560.webp 560w, img/c-zumba1-2010.webp 1400w" sizes="260px" alt="Certifikát: Zumba Basic Steps 1, Zumba Fitness, 2010"></button><strong>Zumba Basic Steps 1</strong><span>Zumba Fitness, 2010</span></li>
+    </ul>
+    </div></details>
   </div>
 </section>
 
@@ -838,9 +871,9 @@ $('map-show').onclick=()=>{
   f.setAttribute('referrerpolicy','no-referrer');$('map').replaceWith(f);
 };
 
-const dlg=document.getElementById('lightbox'),big=dlg.querySelector('img'),pics=[...document.querySelectorAll('.gallery img')];
-let i=0;const show=n=>{i=(n+pics.length)%pics.length;big.src=pics[i].getAttribute('src');big.alt=pics[i].alt};
-pics.forEach((im,n)=>im.parentElement.onclick=()=>{show(n);dlg.showModal()});
+const dlg=document.getElementById('lightbox'),big=dlg.querySelector('img'),groups=['.gallery img','.certs img'].map(s=>[...document.querySelectorAll(s)]);
+let i=0,pics=groups[0];const show=n=>{i=(n+pics.length)%pics.length;big.src=pics[i].getAttribute('src');big.alt=pics[i].alt};
+groups.forEach(g=>g.forEach((im,n)=>im.parentElement.onclick=()=>{pics=g;show(n);dlg.showModal()}));
 dlg.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===dlg||b?.hasAttribute('data-close'))dlg.close();else if(b)show(i+ +b.dataset.d)});
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
 </script>
