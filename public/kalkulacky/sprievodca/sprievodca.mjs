@@ -8,7 +8,7 @@ export const PACKS = {
   trial: { id: 'LF-SVC-001', name: 'Jednorazový vstup', suffix: '', items: [['1 vstup do fitness', 'Prídeš, kedy ti to vyhovuje, a vyskúšaš si cvičenie v priestore len pre ženy.']], benefit: 'Vyskúšaš si fitko bez záväzku.' },
   start: { id: 'LF-SVC-036', name: 'Lady Fitness START', suffix: '', items: [
     ['Cca 60 minút podpory', 'Hodinu sa ti osobne venujeme: ukážeme ti, ako to u nás funguje, a odpovieme na tvoje otázky.'],
-    ['InBody meranie', 'Zmeriame zloženie tvojho tela, aby si poznala svoje východiskové hodnoty.'],
+    ['Meranie kompozície tela', 'Zmeriame zloženie tvojho tela, aby si poznala svoje východiskové hodnoty.'],
     ['Orientácia vo fitness', 'Zoznámiš sa s priestorom a budeš vedieť, kde čo nájdeš.'],
     ['Ukážka 5–8 strojov alebo pomôcok', 'Prakticky si vyskúšaš najdôležitejšie stroje so správnym nastavením a technikou.'],
     ['Pripravený tréningový plán a vysvetlenie', 'Odídeš s plánom, ktorý môžeš hneď použiť.'],
