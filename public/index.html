@@ -692,15 +692,15 @@ const pick={need:null,sub:null,size:null,disc:false};
 const plural=(n,a,b,c)=>n===1?a:n<5?b:c;
 // Názvy pre web tam, kde je v databáze interný názov.
 const PACK_WHO={'LF-SVC-037':'Pre nové alebo vracajúce sa klientky, ktoré chcú štart s vedením.','LF-SVC-038':'Pre klientky, ktoré chcú vedený štart a vzdelávanie.','LF-SVC-039':'Pre klientky, ktoré chcú najkomplexnejšiu podporu.'};
-const NAMES={'LF-SVC-036':'Lady Fitness START'};
+const NAMES={'LF-SVC-036':'Lady Fitness START','LF-SVC-041':'Tanita meranie'};
 const FACTS={
- 'LF-SVC-041':['Jedno meranie telesnej kompozície (InBody)','Krátke vysvetlenie výsledkov'],
- 'LF-SVC-036':['Asi 60 minút so zaškolenou osobou','Meranie tela InBody a krátke vysvetlenie výsledkov','Zoznámenie s fitkom','Praktická ukážka 5–8 strojov alebo pomôcok','Pripravený tréningový plán a vysvetlenie, ako ho používať','Vstup do fitka počas STARTu je v cene'],
+ 'LF-SVC-041':['Jedno meranie kompozície tela (Tanita)','Krátke vysvetlenie výsledkov'],
+ 'LF-SVC-036':['Asi 60 minút so zaškolenou osobou','Meranie kompozície tela (Tanita) a krátke vysvetlenie výsledkov','Zoznámenie s fitkom','Praktická ukážka 5–8 strojov alebo pomôcok','Pripravený tréningový plán a vysvetlenie, ako ho používať','Vstup do fitka počas STARTu je v cene'],
  'LF-SVC-015':['1 osobný tréning s trénerkou','Vstup nie je v cene: potrebuješ permanentku alebo jednorazový vstup'],
  'LF-SVC-030':['Tréningový plán vytvorený pre teba','Osobné tréningy nie sú v cene, dokúpiš si ich samostatne'],
  'LF-SVC-037':['Zaškolenie START (asi 60 minút)','3 skupinové tréningy na hudbu','1-mesačná permanentka','Skupinové tréningy sa využijú po ich spustení'],
- 'LF-SVC-038':['2-mesačná permanentka','2 osobné tréningy','Seminár „Poznaj svoje telo“','Meranie telesnej kompozície','Termín seminára oznámime'],
- 'LF-SVC-039':['3-mesačná permanentka','3 osobné tréningy','Tréningový plán na mieru','Seminár „Poznaj svoje telo“','3× meranie telesnej kompozície','Termín seminára oznámime'],
+ 'LF-SVC-038':['2-mesačná permanentka','2 osobné tréningy','Seminár „Poznaj svoje telo“','Meranie kompozície tela (Tanita)','Termín seminára oznámime'],
+ 'LF-SVC-039':['3-mesačná permanentka','3 osobné tréningy','Tréningový plán na mieru','Seminár „Poznaj svoje telo“','3× meranie kompozície tela (Tanita)','Termín seminára oznámime'],
  'LF-SVC-019':['Zumba priamo vo vašej materskej škole','Cena je za jednu hodinu']
 };
 const facts=s=>FACTS[s.code]||(s.unit==='mesiac'?['Platí '+s.units+' '+plural(+s.units,'mesiac','mesiace','mesiacov')+' od kúpy']
