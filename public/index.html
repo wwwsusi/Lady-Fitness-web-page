@@ -87,6 +87,7 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underli
 .info li{font-weight:500;line-height:1.4}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+@media (min-width:901px){.offer{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .card img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
 
@@ -445,8 +446,15 @@ main:focus{outline:none}
 <section id="sluzby">
   <div class="wrap">
     <h2>Čo u nás nájdeš</h2>
-    <p class="lead">Nemusíš mať hotový plán ani skúsenosti. Vyber si, ako chceš začať.</p>
-    <div class="cards" id="cards"></div>
+    <p class="lead">Nemusíš mať hotový plán ani skúsenosti. Pozri sa, čo všetko máš k&nbsp;dispozícii.</p>
+    <div class="cards offer" id="cards">
+      <article class="card"><img loading="lazy" src="img/g-sila-600.webp" alt="Lavička, jednoručky a kettlebelly" width="600" height="400" style="object-position:50% 50%"><div><h3>Fitness zóna</h3><p>Silové stroje, kladky, činky a kettlebelly.</p></div></article>
+      <article class="card"><img loading="lazy" src="img/g-kardio-600.webp" alt="Kardio zóna s trenažérmi" width="600" height="400" style="object-position:50% 50%"><div><h3>Kardio zóna</h3><p>Bežecký pás a eliptické trenažéry na rozohriatie aj výdrž.</p></div></article>
+      <article class="card" data-card="LF-SVC-015"><img loading="lazy" src="img/osobny.webp" alt="Trénerka sa smeje na lavičke pri multipresse" width="733" height="1100" style="object-position:65% 45%"><div><h3>Osobne vedené tréningy</h3><p>Trénerka ťa naučí techniku a prispôsobí cvičenie tvojmu cieľu.</p></div></article>
+      <article class="card" data-card="LF-SVC-030"><img loading="lazy" src="img/plan.webp" alt="Trénerka cvičí s expandérom" width="733" height="1100" style="object-position:45% 24%"><div><h3>Tréningové plány</h3><p>Plán vytvorený pre teba, aby si vždy vedela, čo cvičiť.</p></div></article>
+      <article class="card" data-card="LF-SVC-041"><img loading="lazy" src="img/g-zrkadlo-600.webp" alt="Trénerka pred zrkadlom vo fitku" width="600" height="901" style="object-position:50% 45%"><div><h3>Meranie progresu</h3><p>Na prístroji Tanita zistíš zloženie tela a uvidíš, ako sa mení.</p></div></article>
+      <article class="card"><img loading="lazy" src="img/g-satna-600.webp" alt="Šatňa so skrinkami" width="600" height="400" style="object-position:50% 50%"><div><h3>Príjemné a čisté prostredie</h3><p>Fitko iba pre ženy, so šatňou, sprchami a parkovaním zdarma.</p></div></article>
+    </div>
     <p class="find-link" data-finder hidden>Nevieš, čo si vybrať? <a href="#vyber">Čo je pre mňa?</a></p>
   </div>
 </section>
@@ -639,25 +647,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('#nav,#menu'))setMenu
 // pozri supabase/web_services.sql. Tajný (service_role) kľúč sem nikdy nepatrí.
 const SOURCE={url:'https://aptqqxshslbzxrtsnyxb.supabase.co',key:'sb_publishable_4ENdwiysxMR-eWUxpGFwkg_jT_7h2vb'};
 
-// Texty a fotky patria webu. Karta sa ukáže, iba ak je služba v databáze aktívna.
-const CARDS={
- 'LF-SVC-036':['Lady Fitness START','img/g-recepcia-600.webp','Recepcia Lady Fitness','Prvý krok: 60 minút so zaškolenou osobou, meranie tela, ukážka strojov a tréningový plán.'],
- 'LF-SVC-015':['Osobný tréning','img/osobny.webp','Trénerka sa smeje na lavičke pri multipresse','Technika, istota pri strojoch a tréning podľa tvojho cieľa.'],
- 'LF-SVC-030':['Tréningový plán na mieru','img/plan.webp','Trénerka cvičí s expandérom','Plán vytvorený pre teba. Osobné tréningy si dokúpiš samostatne.']
-};
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
 const eur=v=>new Intl.NumberFormat('sk-SK',{maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(+v)?0:2}).format(v)+' €';
 const per=s=>s.units>1&&['vstup','mesiac'].includes(s.unit)?eur(s.price_eur/s.units)+' / '+s.unit:s.unit==='hodina'?'cena za hodinu':'';
-
-// Výrez fotiek na výšku v kartách
-const POS={'img/osobny.webp':'65% 45%','img/plan.webp':'45% 24%'};
-const DIMS={'img/fitness.webp':[1100,733],'img/g-recepcia-600.webp':[600,400]};
-const cardEl=(title,img,alt,text,price)=>el('article',{className:'card'},
-  el('img',{src:img,alt,width:(DIMS[img]||[733,1100])[0],height:(DIMS[img]||[733,1100])[1],style:'object-position:'+(POS[img]||'50% 50%')}),
-  el('div',{},el('h3',{textContent:title}),el('p',{textContent:text}),...(price?[el('b',{textContent:price})]:[])));
-const FITNESS=['Fitness','img/fitness.webp','Posilňovňa so strojmi a veľkými oknami','Silové stroje aj kardio zóna. Príď jednorazovo alebo na permanentku.'];
-// Pri výpadku databázy ukážeme karty bez ceny. Ceny nikdy nevymýšľame.
-const cardsWithoutPrice=()=>$('cards').replaceChildren(cardEl(...CARDS['LF-SVC-036']),cardEl(...FITNESS),cardEl(...CARDS['LF-SVC-015']),cardEl(...CARDS['LF-SVC-030']));
 
 // Podmienky balíčkov podľa Control Center (LF-SVC-037 až 039). web_services() ich nevracia.
 const PACKS=['LF-SVC-037','LF-SVC-038','LF-SVC-039'];
@@ -668,10 +660,8 @@ function render(list){
   list=list.map(s=>({...s,name:NAMES[s.code]||s.name.replace(/(Š|š)tudent(\s*\/\s*)senior/g,'$1tudentka$2seniorka')}));
   const adult=s=>s.category==='Dospelí', discount=s=>s.category.startsWith('Študenti');
   const entry=s=>(adult(s)||discount(s))&&['vstup','mesiac'].includes(s.unit);
-  const card=cardEl;
-  const entries=list.filter(s=>entry(s)&&adult(s));
-  const priced=c=>{const x=list.find(v=>v.code===c);return x&&card(...CARDS[c],eur(x.price_eur)+(x.unit==='hodina'?' / hodina':''))};
-  $('cards').append(...[priced('LF-SVC-036'),entries.length&&card(...FITNESS,'od '+eur(Math.min(...entries.map(s=>s.price_eur)))),priced('LF-SVC-015'),priced('LF-SVC-030')].filter(Boolean));
+  // Karty služieb sú priamo v HTML bez cien; skryje sa iba tá, ktorá v ponuke nie je.
+  document.querySelectorAll('[data-card]').forEach(n=>n.hidden=!list.some(s=>s.code===n.dataset.card));
   const start=list.find(x=>x.code==='LF-SVC-036');if(start)$('start-price').textContent='Cena '+eur(start.price_eur)+'.';
   // Balíčky: vlastná sekcia
   const packList=list.filter(x=>PACKS.includes(x.code));
@@ -828,7 +818,6 @@ async function load(){
   }catch(e){
     // Zámerne bez záložného cenníka, aby web nikdy neukázal neaktuálne ceny.
     $('plans').classList.add('failed');
-    if(!$('cards').children.length)cardsWithoutPrice();
     $('price-note').textContent='Cenník sa nepodarilo načítať. Aktuálne ceny ti povieme na +421 908 891 961.';
   }
 }
